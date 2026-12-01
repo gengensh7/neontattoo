@@ -163,8 +163,9 @@ Keep generated shadcn files in `src/components/ui/` unchanged. The project wrapp
 
 ### Hero and About
 
-- **Hero → About:** one GSAP ScrollTrigger timeline pins the stage, scrubs the supplied ink-to-koi video, fades the Hero copy, lowers the koi, and reveals About. The CSS track reserves `340svh`; scrub is 0.45s. CSS text entrances last 800ms with 0/80/160ms delays. Do not replace this architecture or introduce a global scroll smoother.
-- The video/poster group blends its black matte into the near-black background without changing the supplied media. The first-frame `next/image` remains prioritized and visible during loading or a video error.
+- The first viewport identifies the studio, Chișinău, and the booking action. On desktop, place the two-line wordmark on the left so it overlaps the square artwork on the right. Below 1024px, place the full square above the single-line wordmark and actions.
+- One GSAP ScrollTrigger timeline pins the stage and advances the video playhead linearly as the ink becomes a koi. The copy fades, the artwork moves toward the vertical center on smaller screens, and the koi descends as About appears. Scrolling back reverses the sequence. The CSS track reserves `340svh` and the scrub is 0.45s. Text entrances start on first styled paint and run for 800ms with `cubic-bezier(0.16, 1, 0.3, 1)` and 0/80/160ms delays. Do not replace this architecture or introduce a global scroll smoother.
+- `public/videos/koi.mp4` is the supplied original, `koi-scroll.mp4` is its optimized copy, and `koi-poster.webp` is the copy's first frame. The video and poster blend their black matte into the near-black background. Keep the poster prioritized through `next/image` and visible during loading or a video error.
 - At reduced motion or viewport heights below 560px, the video is not downloaded and the long track/pin is disabled. Without JavaScript, the poster and normal content flow remain. GSAP scopes revert on cleanup.
 - The lower Hero caption is plain local-service text, not a scroll control.
 

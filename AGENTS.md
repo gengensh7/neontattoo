@@ -15,6 +15,12 @@
 - Use `INDEXNOW_DRY_RUN=1 pnpm build` for production verification without IndexNow network requests. Plain `pnpm build` invokes IndexNow after a successful build and may submit URLs. See README for its safeguards and limits. `pnpm indexnow --dry-run` checks an existing local build.
 - Run checks relevant to the changes. For UI work, inspect desktop, tablet, mobile, keyboard navigation, focus, hover/active states, reduced motion, and error/fallback states. Use Chrome DevTools and Playwright when available. Follow ESLint (including import ordering), Prettier, and existing conventions. Do not add tests that merely duplicate implementation.
 
+## Temporary files
+
+- Run Playwright MCP and Chrome DevTools MCP in headless mode. Open visible browser windows only at the user's explicit request. Set Playwright's global `--output-dir` to an absolute path in a dedicated temporary directory outside the repository.
+- Save browser screenshots, logs, YAML snapshots, traces, and other temporary artifacts in that external directory. For every explicitly named artifact, pass an absolute path there to the tool's `filename` or `filePath` parameter. Playwright resolves relative names against the workspace root even when `--output-dir` is set. Use an absolute path outside the repository for Chrome DevTools' optional `--logFile` as well.
+- Inspect temporary directories before deleting them and preserve useful project materials. Use the existing `DESIGN.md` and `PRODUCT.md` for Impeccable work. Create an additional design brief only when needed.
+
 ## Tailwind-first styling
 
 - Write local layout, spacing, sizing, typography, and color utilities on the owning element. Prefer the standard Tailwind scale and the semantic aliases in `globals.css`. Keep an exact custom value when rounding would change the layout or type.
