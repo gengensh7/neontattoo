@@ -157,10 +157,10 @@ export const Header = () => {
       </svg>
       <div
         ref={barRef}
-        className="site-header__bar pointer-events-auto relative container h-24 w-full p-0"
+        className="site-header-bar pointer-events-auto relative container h-24 w-full p-0"
       >
         <div
-          className="site-header__glass absolute inset-0 overflow-hidden border border-transparent opacity-0"
+          className="site-header-glass absolute inset-0 overflow-hidden border border-transparent opacity-0"
           aria-hidden="true"
         />
         <div className="text-foreground relative flex h-full items-center justify-between gap-5 px-5 max-lg:px-3.5 [@media(max-width:480px)]:px-3">

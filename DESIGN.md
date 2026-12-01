@@ -78,23 +78,22 @@ Burgundy (`--secondary-accent`) supports a small number of surfaces and never co
 
 ### Neutral
 
-| Token                               | Role and use                                                      |
-| ----------------------------------- | ----------------------------------------------------------------- |
-| `--background`                      | Page and cinematic stage                                          |
-| `--secondary`                       | Supporting sections, footer, fields, loading/fallback surfaces    |
-| `--surface-raised`                  | Raised surfaces, pricing headers, quiet hover fills               |
-| `--foreground`                      | Headings and primary reading text                                 |
-| `--text-secondary`                  | Supporting prose; 80% foreground mixed with background            |
-| `--muted-foreground`                | Captions and secondary information                                |
-| `--card`, `--card-foreground`       | Secondary / foreground aliases for pricing and course cards       |
-| `--popover`, `--popover-foreground` | Raised surface / foreground aliases for map popups and primitives |
-| `--muted`, `--accent`               | Secondary / raised-surface aliases for subdued/interactive areas  |
-| `--border`                          | Quiet boundaries; 18% foreground mixed with background            |
-| `--input`                           | Control boundaries; 45% foreground mixed with background          |
-| `--ring`                            | Primary hover alias for keyboard focus                            |
-| `--overlay`                         | Modal backdrop; background at 80% opacity                         |
+| Token                               | Role and use                                                     |
+| ----------------------------------- | ---------------------------------------------------------------- |
+| `--background`                      | Page and cinematic stage                                         |
+| `--secondary`                       | Supporting sections, footer, fields, loading/fallback surfaces   |
+| `--surface-raised`                  | Raised surfaces, pricing headers, quiet hover fills              |
+| `--foreground`                      | Headings and primary reading text                                |
+| `--text-secondary`                  | Supporting prose; 80% foreground mixed with background           |
+| `--muted-foreground`                | Captions and secondary information                               |
+| `--card`, `--card-foreground`       | Secondary / foreground aliases for pricing and course cards      |
+| `--popover`, `--popover-foreground` | Raised surface / foreground aliases for popover components       |
+| `--muted`, `--accent`               | Secondary / raised-surface aliases for subdued/interactive areas |
+| `--border`                          | Quiet boundaries; 18% foreground mixed with background           |
+| `--input`                           | Control boundaries; 45% foreground mixed with background         |
+| `--ring`                            | Primary hover alias for keyboard focus                           |
 
-`--glass-surface`, `--glass-translucent`, `--glass-highlight`, and `--glass-edge` derive from the same neutral tokens. `--shadow-color` is black and is used only for offset depth, never a colored halo. Chart and sidebar tokens alias the current palette; they do not introduce a second theme. The static manifest needs literal platform colors; keep `theme_color` and `background_color` synchronized with `--background`.
+`--glass-surface`, `--glass-translucent`, `--glass-highlight`, and `--glass-edge` derive from the same neutral tokens. `--shadow-color` is black and is used only for offset depth, never a colored halo. The static manifest needs literal platform colors; keep `theme_color` and `background_color` synchronized with `--background`.
 
 ### Semantic status colors
 
@@ -108,6 +107,8 @@ Burgundy (`--secondary-accent`) supports a small number of surfaces and never co
 Never replace status colors with gold or burgundy. Pair any status with a clear label; color alone does not communicate its meaning. The site has no booking form or success workflow; these tokens support future controls without inventing a new product flow.
 
 ## Tailwind-first implementation
+
+Project-owned classes use lowercase kebab-case with one hyphen between words, as in `site-header-glass` and `ink-story-stage`. A named class belongs on an element when CSS or JavaScript needs to select it. Library-owned selectors follow the library's spelling.
 
 Use standard spacing and type utilities directly in the component, such as `gap-4`, `p-6`, and `text-sm`. Match both font size and line height when migrating text. Use semantic colors such as `text-text-secondary` and `bg-surface-raised`. The Hero and section headings share display size, leading, tracking, and shadow tokens. Each section applies those utilities directly to its heading.
 
@@ -132,17 +133,17 @@ Booking actions use `<CustomLink href="…" text="…" />`. Use `variant="second
 
 ## Elevation & Depth
 
-Most surfaces use tonal layering and quiet boundaries. The supplied film and real photographs carry visual depth. The independent Liquid Glass header adds neutral highlights, a refractive bevel, blur, and a low black shadow; preserve that material rather than extending it to every card. Its outer shadow is `0 12px 32px` with the black shadow token at 22% opacity. The map marker uses a small offset shadow (`0 4px 12px`, black at 35%); the Hero wordmark uses a soft text shadow (`0 4px 32px`, black at 30%). Do not add colored halos.
+Most surfaces use tonal layering and quiet boundaries. The supplied film and real photographs carry visual depth. The independent Liquid Glass header adds neutral highlights, a refractive bevel, blur, and a low black shadow; preserve that material rather than extending it to every card. Its outer shadow is `0 12px 32px` with the black shadow token at 22% opacity. The Hero wordmark uses a soft text shadow (`0 4px 32px`, black at 30%). Do not add colored halos.
 
 ## Shapes
 
-The base radius comes from `--radius`; About photographs use it directly. Pricing cards, course cards, and the map use the larger radius derived by adding 4px. Primary actions and header controls are capsules; circular Pill Nav fills remain clipped within those capsules. Small text links have the frontmatter text-link radius so hover surfaces and focus remain tidy.
+The base radius comes from `--radius`; About photographs use it directly. Pricing cards and course cards use the larger radius derived by adding 4px. Primary actions and header controls are capsules; circular Pill Nav fills remain clipped within those capsules. Small text links have the frontmatter text-link radius so hover surfaces and focus remain tidy.
 
 ## Components
 
 ### Buttons, links, and states
 
-Keep generated shadcn files in `src/components/ui/` unchanged. The project wrappers in `src/components/site-ui/` own brand variants and composition; the `/* sheet-css */` block at the end of `src/app/globals.css` styles public Sheet slots and the close control. Global semantic tokens remain in `src/app/globals.css`. Use these extension points for future customization and verify them after upstream updates instead of patching generated components.
+Keep generated shadcn files in `src/components/ui/` unchanged. The project wrappers in `src/components/site-ui/` own brand variants and composition. The mobile menu uses the default shadcn Sheet panel, overlay, close control, and transitions. Global semantic tokens remain in `src/app/globals.css`. Use these extension points for future customization and verify them after upstream updates instead of patching generated components.
 
 - **No decorative icons or arrows inside text buttons or links.** A text label must carry the action. Necessary icon controls remain, including modal close, gallery previous/next/zoom, and map zoom/marker controls.
 - **No underlines in any link state.** Do not recreate one with a border, pseudo-element, or expanding line.
@@ -170,7 +171,7 @@ Keep generated shadcn files in `src/components/ui/` unchanged. The project wrapp
 ### Gallery, map, and fields
 
 - **Gallery:** original tattoo photos remain unfiltered; PhotoSwipe is dynamically imported. Its backdrop, controls, focus, and error text use semantic tokens. Functional navigation arrows remain.
-- **Map:** Leaflet initializes near the viewport, retains its coordinates/provider/link, and uses neutral map tiles with a champagne marker and dark controls/popup. Keep attribution visible and linked. A map failure still offers Google Maps.
+- **Map:** Leaflet initializes near the viewport with standard OpenStreetMap tiles and the default Leaflet marker, shadow, popup, and controls. Keep attribution visible and linked. A map failure still offers Google Maps.
 - **Forms:** there is no live booking form. Shared field styling and Button variants cover semantic surfaces, placeholders, focus, invalid, disabled, and press states without adding a submission flow.
 
 ## Do's and Don'ts

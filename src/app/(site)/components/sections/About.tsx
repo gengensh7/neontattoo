@@ -30,7 +30,7 @@ export const About = () => {
       className="about-scene relative z-2 scroll-mt-24 px-(--scene-gutter) pb-20 lg:pb-30"
       aria-labelledby="about-title"
     >
-      <div className="about-scene__intro mx-auto grid max-w-360 grid-cols-1 content-start items-start gap-7">
+      <div className="about-scene-intro mx-auto grid max-w-360 grid-cols-1 content-start items-start gap-7">
         <div data-about-reveal>
           <h2
             className="text-foreground font-headline text-display-compact leading-display-compact tracking-display text-shadow-display lg:text-display lg:leading-display wide-low:text-display-low wide-short:text-display-short wide-short:leading-display-short m-0 max-w-full font-bold text-balance"
@@ -48,7 +48,7 @@ export const About = () => {
         </p>
       </div>
 
-      <div className="about-scene__details bg-background relative mx-auto grid max-w-360 grid-cols-1 items-start gap-14">
+      <div className="about-scene-details bg-background relative mx-auto grid max-w-360 grid-cols-1 items-start gap-14">
         <div className="grid gap-7 min-[480px]:gap-8 min-[480px]:max-lg:grid-cols-2">
           {principles.map(({ title, description }) => (
             <div key={title}>

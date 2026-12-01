@@ -10,18 +10,18 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/site-ui/sheet";
+} from "@/components/ui/sheet";
 
 export default function MobileMenu({ children }: { children: React.ReactElement }) {
   return (
     <Sheet defaultOpen>
       <SheetTrigger asChild>{children}</SheetTrigger>
-      <SheetContent className="flex h-dvh flex-col">
+      <SheetContent>
         <SheetHeader>
           <SheetTitle>Neon Tattoo</SheetTitle>
-          <SheetDescription className="flex flex-col">
+          <SheetDescription>
             Профессиональная тату-студия в Кишинёве.
-            <span className="text-primary mt-2 text-sm font-bold">
+            <span className="text-primary mt-2 block text-sm font-bold">
               Работаем исключительно по предварительной записи
             </span>
           </SheetDescription>
@@ -122,10 +122,10 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
           </div>
         </div>
 
-        <SheetFooter className="mt-auto shrink-0 border-t pt-4">
+        <SheetFooter>
           <div>
             <p className="text-sm font-bold uppercase">Часы работы</p>
-            <p className="text-primary mt-2 text-sm font-bold">
+            <p className="text-primary mt-2 block text-sm font-bold">
               Работаем исключительно по предварительной записи
             </p>
             <ul className="mt-2 space-y-1 text-sm">

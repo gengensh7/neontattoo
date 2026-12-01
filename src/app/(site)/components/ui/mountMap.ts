@@ -21,21 +21,21 @@ export function mountMap(element: HTMLDivElement, onLoad: (hasTiles: boolean) =>
 
   L.marker(studioCoords, {
     title: "Neon Tattoo",
-    icon: L.divIcon({
-      className: "studio-map__marker",
-      iconSize: [44, 44],
-      iconAnchor: [22, 22],
-      popupAnchor: [0, -16],
+    // Next.js emits hashed asset URLs. Keep Leaflet's default sizes and anchors.
+    icon: L.icon({
+      ...L.Icon.Default.prototype.options,
+      iconUrl: new URL("leaflet/dist/images/marker-icon.png", import.meta.url).href,
+      iconRetinaUrl: new URL("leaflet/dist/images/marker-icon-2x.png", import.meta.url).href,
+      shadowUrl: new URL("leaflet/dist/images/marker-shadow.png", import.meta.url).href,
     }),
   })
     .addTo(map)
     .bindPopup(
-      `<a href="${STUDIO_MAP_URL}" target="_blank" rel="noopener noreferrer"
-          class="studio-map__link block p-2 text-center">
+      `<a href="${STUDIO_MAP_URL}" target="_blank" rel="noopener noreferrer">
         <strong>Neon Tattoo</strong><br/>
         <small>str. Tighina 65</small><br/>
         <small>Chișinău, MD-2001</small><br/>
-        <small class="text-primary mt-2 inline-block">Open in Google Maps</small>
+        <small>Open in Google Maps</small>
       </a>`
     )
     .openPopup();

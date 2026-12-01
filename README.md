@@ -23,9 +23,11 @@ pnpm start
 
 `pnpm start` requires a completed production build. Plain `pnpm build` runs IndexNow after a successful build and can make network requests; use the dry-run environment variable for local verification. Next.js build/font loading may still require network access independently of IndexNow.
 
-The homepage is composed in `src/app/(site)/page.tsx`. Generated shadcn primitives are in `src/components/ui/` and must not be edited directly. Brand wrappers live in `src/components/site-ui/`, with Sheet slot overrides in the final `/* sheet-css */` block of `src/app/globals.css`; section-specific UI is in `src/app/(site)/components/`. Fonts are Roboto and Sedgwick Ave Display, loaded through `next/font/google`. There is no custom backend, database, authentication, or booking form.
+The homepage is composed in `src/app/(site)/page.tsx`. Generated shadcn primitives are in `src/components/ui/` and must not be edited directly. Brand wrappers live in `src/components/site-ui/`. The mobile menu imports the default shadcn Sheet directly. Section-specific UI is in `src/app/(site)/components/`. Fonts are Roboto and Sedgwick Ave Display, loaded through `next/font/google`. There is no custom backend, database, authentication, or booking form.
 
 ## Design-system maintenance
+
+Use lowercase kebab-case for project-owned CSS classes. The [Tailwind-first rules](AGENTS.md#tailwind-first-styling) cover selector changes, token cleanup, and library defaults. The [design guide](DESIGN.md#tailwind-first-implementation) explains which styles belong in components and which belong in global CSS.
 
 `src/app/globals.css` owns semantic CSS variables and Tailwind aliases. Use near-black `background`/`secondary`, ivory `foreground`, champagne `primary`/`primary-hover`, and the restrained burgundy `accent-surface`; see DESIGN for exact values and supported status tokens. Do not duplicate color literals in components. The static web manifest's literal theme/background values must match the CSS background token.
 

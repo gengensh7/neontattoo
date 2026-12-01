@@ -42,7 +42,7 @@ export default function NeonMap() {
 
   return (
     <div
-      className="studio-map border-border relative isolate h-142.5 w-full overflow-hidden rounded-xl border"
+      className="relative isolate h-142.5 w-full"
       aria-busy={status === "loading"}
     >
       <div ref={container} inert={status === "error"} className="h-full w-full" />
@@ -57,7 +57,7 @@ export default function NeonMap() {
           href={STUDIO_MAP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="studio-map__fallback bg-secondary link-hover:bg-surface-raised absolute inset-0 z-1000 grid place-items-center p-6 text-center"
+          className="bg-secondary link-hover:bg-surface-raised absolute inset-0 z-1000 grid place-items-center p-6 text-center"
           text="Карта недоступна. Открыть адрес в Google Maps"
           variant="text"
         />

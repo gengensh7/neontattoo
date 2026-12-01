@@ -82,10 +82,10 @@ export const Hero = ({ children }: { children: ReactNode }) => {
           defaults: { ease: "none" },
           scrollTrigger: {
             id: "koi-story",
-            trigger: story.querySelector(".ink-story__track"),
+            trigger: story.querySelector(".ink-story-track"),
             start: "top top",
             end: () =>
-              `+=${story.querySelector<HTMLElement>(".ink-story__track")!.clientHeight - stage.clientHeight}`,
+              `+=${story.querySelector<HTMLElement>(".ink-story-track")!.clientHeight - stage.clientHeight}`,
             pin: stage,
             // Keep the animated subtree attached during hydration and refresh.
             pinSpacer,
@@ -165,18 +165,18 @@ export const Hero = ({ children }: { children: ReactNode }) => {
     <div ref={storyRef} className="ink-story bg-background text-foreground relative isolate">
       <noscript>
         <style>{`
-          .ink-story__track { height: auto; }
-          .ink-story__stage { position: relative; }
+          .ink-story-track { height: auto; }
+          .ink-story-stage { position: relative; }
           .about-scene { margin-top: 0; }
-          .about-scene__intro { min-height: auto; padding: 80px 0 64px; }
+          .about-scene-intro { min-height: auto; padding: 80px 0 64px; }
           .hero-copy [data-hero-intro] { animation: none; }
         `}</style>
       </noscript>
-      <div className="ink-story__track relative">
+      <div className="ink-story-track relative">
         <div ref={pinSpacerRef} className="h-full">
           <section
             ref={stageRef}
-            className="ink-story__stage bg-background relative h-svh min-h-140 overflow-clip"
+            className="ink-story-stage bg-background relative h-svh min-h-140 overflow-clip"
             aria-labelledby="hero-title"
           >
             <div
@@ -193,7 +193,7 @@ export const Hero = ({ children }: { children: ReactNode }) => {
               />
               <video
                 ref={videoRef}
-                className="ink-media__video absolute inset-0 size-full object-contain opacity-0"
+                className="ink-media-video absolute inset-0 size-full object-contain opacity-0"
                 width="1080"
                 height="1080"
                 muted

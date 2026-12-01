@@ -29,9 +29,9 @@ export const PillNavLink = ({ to, text, isActive }: Props) => {
       context => {
         if (!context.conditions?.desktop) return;
         const { finePointer, reduced } = context.conditions;
-        const fill = link.querySelector<HTMLElement>(".site-header__pill-fill");
-        const label = link.querySelector<HTMLElement>(".site-header__pill-label");
-        const alternate = link.querySelector<HTMLElement>(".site-header__pill-alternate");
+        const fill = link.querySelector<HTMLElement>(".site-header-pill-fill");
+        const label = link.querySelector<HTMLElement>(".site-header-pill-label");
+        const alternate = link.querySelector<HTMLElement>(".site-header-pill-alternate");
         if (!fill || !label || !alternate) return;
 
         const measure = () => {
@@ -129,12 +129,12 @@ export const PillNavLink = ({ to, text, isActive }: Props) => {
       aria-current={isActive ? "location" : undefined}
     >
       <span
-        className="site-header__pill-fill bg-primary pointer-events-none absolute bottom-0 left-1/2 -z-1 aspect-square rounded-full"
+        className="site-header-pill-fill bg-primary pointer-events-none absolute bottom-0 left-1/2 -z-1 aspect-square rounded-full"
         aria-hidden="true"
       />
-      <span className="site-header__pill-label inline-block">{text}</span>
+      <span className="site-header-pill-label inline-block">{text}</span>
       <span
-        className="site-header__pill-alternate text-primary-foreground pointer-events-none absolute"
+        className="site-header-pill-alternate text-primary-foreground pointer-events-none absolute"
         aria-hidden="true"
       >
         {text}
