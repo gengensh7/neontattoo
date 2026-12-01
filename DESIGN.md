@@ -24,8 +24,11 @@ typography:
     lineHeight: 1.02
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Roboto"
-    fontWeight: 600
+    fontFamily: "Caveat"
+    fontSize: "clamp(96px, 9.5vw, 136px)"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
   label:
     fontFamily: "Roboto"
     fontSize: "14px"
@@ -104,11 +107,20 @@ Burgundy (`--secondary-accent`) supports a small number of surfaces and never co
 
 Never replace status colors with gold or burgundy. Pair any status with a clear label; color alone does not communicate its meaning. The site has no booking form or success workflow; these tokens support future controls without inventing a new product flow.
 
+## Tailwind-first implementation
+
+Use standard spacing and type utilities directly in the component, such as `gap-4`, `p-6`, and `text-sm`. Match both font size and line height when migrating text. Use semantic colors such as `text-text-secondary` and `bg-surface-raised`. The Hero and section headings share display size, leading, tracking, and shadow tokens. Each section applies those utilities directly to its heading.
+
+Keep exact fluid dimensions and viewport conditions wherever the composition depends on them. The global stylesheet owns document defaults, keyboard focus defaults, library overrides, and coordinated effects. The Hero track, sticky-to-pinned handoff, video readiness, and reduced-motion rules must work from the first styled paint. Liquid Glass and the GSAP pill transforms also depend on their CSS geometry. Compare the rendered states before and after moving these boundaries.
+
+Booking actions use `<CustomLink href="…" text="…" />`. Use `variant="secondary"` for an outlined action and `variant="text"` for an inline contact link. The component owns the shared hover, pressed, and reduced-motion styles. Callers supply local dimensions and spacing through Tailwind utilities.
+
 ## Typography
 
-- Roboto from `next/font/google` carries the Russian interface. Sedgwick Ave Display carries the Hero wordmark. Preserve font loading and the established font variables.
-- The frontmatter display values describe the wide Hero. Below 1024px the wordmark uses `clamp(56px, 16.8vw, 88px)`, a 1.1 line height, and one line. Short viewports have separate fitting rules in the stylesheet.
-- Most section headings are uppercase, semibold, and grow from 2.25rem to 3.75rem at 768px. The About heading has its own fluid size: `clamp(42px, 5vw, 80px)` on desktop and `clamp(32px, 9.6vw, 64px)` below 1024px, with a 1.04 line height.
+- Roboto carries body copy, controls, and smaller `h3`/`h4` subheadings. Preserve the original Sedgwick Ave Display 400 on the NeonTattoo Hero wordmark. Russian section titles use Caveat 700 because Sedgwick has no Cyrillic glyphs. All three families are loaded through `next/font/google` in `src/app/layout.tsx`; do not replace the brand face when adjusting section typography.
+- Write native `h1`/`h2` elements directly in each section, without a shared Heading component. Use one `h1` with `.hero-title` for NeonTattoo and native `h2` elements for advantages, galleries, process, services, course, and contacts. Write the complete Tailwind typography utilities separately on every `h2`; do not use a shared heading class or reusable class string. Keep responsive sizes, line heights, tracking, color, and shadow aligned with the Hero’s own CSS in `src/app/globals.css`; their font families and weights are intentionally distinct. Use sentence case, including “Курсы тату” and “Наши услуги”, without uppercase transforms.
+- The frontmatter display values apply equally to the Hero and section titles at the same viewport. Below 1024px all use `clamp(56px, 16.8vw, 88px)` and a 1.1 line height. At widths of at least 768px and heights up to 700px all use 88px; below 560px height this becomes `clamp(52px, 16svh, 72px)` with a 0.96 line height. Only the Hero controls its two-word composition separately. Section titles use balanced natural wrapping, without forced line breaks.
+- Long section titles need sufficient layout width: the gallery introduction spans its full grid above the photographs and prose, rather than forcing the shared display size into one narrow column.
 - Supporting descriptions sit below headings. Hero prose uses 17px / 1.65 on desktop and 15px / 1.6 below 1024px. Booking labels use the frontmatter label role; desktop navigation uses 14px at weight 500.
 - Pricing numerals use tabular figures. Removed image flourishes do not need replacement ornament.
 

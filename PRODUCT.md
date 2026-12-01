@@ -28,6 +28,7 @@ A Russian-language tattoo studio website in Chișinău introduces the studio's w
 
 - Black & Champagne Gold is the site-wide identity, inspired by the supplied gold, red, and black ink video. Near-black surfaces and warm readable text lead; gold identifies actions and burgundy supports a small number of surfaces. Avoid excessive gold, glow, and added decoration. `DESIGN.md` documents the actual tokens and states.
 - Keep the Russian interface, real portfolio, recognizable lettering, and existing cinematic interactions. Do not introduce new dependencies or product flows for a visual change.
+- The NeonTattoo Hero wordmark retains its original Sedgwick Ave Display font. Main Russian section titles use Caveat with Cyrillic support at the same responsive size, line height, and tracking. Write the single `h1` and section `h2` elements directly in their sections, with Tailwind styles written separately on every section title, without a shared Heading component or heading class; use sentence case. Smaller subheadings and body copy retain their reading hierarchy.
 - Text buttons and links contain no decorative icons/arrows and never use underlines, including hover/active states. Necessary control icons remain. Use restrained fills/colors/press feedback, visible keyboard focus, and clear link cues at rest.
 - Keep semantic error, warning, and success colors independent from the brand palette, and support reduced motion and keyboard access.
 

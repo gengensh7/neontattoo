@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { CustomLink } from "@/components/site-ui/CustomLink";
 
 export default function NotFound() {
   return (
@@ -24,9 +24,7 @@ export default function NotFound() {
         </div>
 
         <div className="flex flex-col justify-center gap-4 sm:flex-row">
-          <Link href="/" className="booking-button">
-            На главную
-          </Link>
+          <CustomLink href="/" text="На главную" />
         </div>
       </div>
     </div>

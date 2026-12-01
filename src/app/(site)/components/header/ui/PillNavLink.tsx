@@ -125,12 +125,18 @@ export const PillNavLink = ({ to, text, isActive }: Props) => {
     <a
       ref={linkRef}
       href={`#${to}`}
-      className="site-header__pill"
+      className="text-foreground relative isolate inline-flex h-11 items-center justify-center overflow-hidden rounded-full px-3.25 font-medium xl:px-4"
       aria-current={isActive ? "location" : undefined}
     >
-      <span className="site-header__pill-fill" aria-hidden="true" />
-      <span className="site-header__pill-label">{text}</span>
-      <span className="site-header__pill-alternate" aria-hidden="true">
+      <span
+        className="site-header__pill-fill bg-primary pointer-events-none absolute bottom-0 left-1/2 -z-1 aspect-square rounded-full"
+        aria-hidden="true"
+      />
+      <span className="site-header__pill-label inline-block">{text}</span>
+      <span
+        className="site-header__pill-alternate text-primary-foreground pointer-events-none absolute"
+        aria-hidden="true"
+      >
         {text}
       </span>
     </a>

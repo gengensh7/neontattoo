@@ -31,11 +31,11 @@ export function mountMap(element: HTMLDivElement, onLoad: (hasTiles: boolean) =>
     .addTo(map)
     .bindPopup(
       `<a href="${STUDIO_MAP_URL}" target="_blank" rel="noopener noreferrer"
-          class="studio-map__link">
+          class="studio-map__link block p-2 text-center">
         <strong>Neon Tattoo</strong><br/>
         <small>str. Tighina 65</small><br/>
         <small>Chișinău, MD-2001</small><br/>
-        <small class="studio-map__action">Open in Google Maps</small>
+        <small class="text-primary mt-2 inline-block">Open in Google Maps</small>
       </a>`
     )
     .openPopup();

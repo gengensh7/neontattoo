@@ -3,6 +3,8 @@
 import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
 
+import { CustomLink } from "@/components/site-ui/CustomLink";
+
 import { Hamburger } from "./ui/Hamburger";
 import { Logo } from "./ui/Logo";
 import { Navigation } from "./ui/Navigation";
@@ -122,8 +124,12 @@ export const Header = () => {
   }, []);
 
   return (
-    <header ref={headerRef} className="site-header" data-docked="false">
-      <svg className="site-header__filter" aria-hidden="true" focusable="false">
+    <header
+      ref={headerRef}
+      className="site-header pointer-events-none fixed inset-x-0 top-0 z-50"
+      data-docked="false"
+    >
+      <svg className="absolute size-0 overflow-hidden" aria-hidden="true" focusable="false">
         <filter
           id="nav-glass"
           x="0%"
@@ -149,15 +155,19 @@ export const Header = () => {
           <feGaussianBlur stdDeviation="0.7" />
         </filter>
       </svg>
-      <div ref={barRef} className="site-header__bar container">
-        <div className="site-header__glass" aria-hidden="true" />
-        <div className="site-header__content">
+      <div
+        ref={barRef}
+        className="site-header__bar pointer-events-auto relative container h-24 w-full p-0"
+      >
+        <div
+          className="site-header__glass absolute inset-0 overflow-hidden border border-transparent opacity-0"
+          aria-hidden="true"
+        />
+        <div className="text-foreground relative flex h-full items-center justify-between gap-5 px-5 max-lg:px-3.5 [@media(max-width:480px)]:px-3">
           <Logo />
           <Navigation />
-          <div className="site-header__actions">
-            <a href="tel:+37379146506" className="booking-button booking-button--nav">
-              Записаться
-            </a>
+          <div className="flex items-center gap-2.5">
+            <CustomLink href="tel:+37379146506" className="max-md:hidden" text="Записаться" />
             <Hamburger />
           </div>
         </div>

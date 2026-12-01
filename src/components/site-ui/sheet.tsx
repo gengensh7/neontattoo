@@ -19,5 +19,10 @@ export function SheetContent({
   className,
   ...props
 }: ComponentProps<typeof PrimitiveSheetContent>) {
-  return <PrimitiveSheetContent {...props} className={cn("site-sheet", className)} />;
+  return (
+    <PrimitiveSheetContent
+      {...props}
+      className={cn("site-sheet bg-popover text-popover-foreground", className)}
+    />
+  );
 }

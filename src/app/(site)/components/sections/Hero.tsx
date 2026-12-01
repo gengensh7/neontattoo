@@ -5,6 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 
+import { CustomLink } from "@/components/site-ui/CustomLink";
+
 const VIDEO_FPS = 25;
 const LAST_FRAME = 249;
 
@@ -160,7 +162,7 @@ export const Hero = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <div ref={storyRef} className="ink-story">
+    <div ref={storyRef} className="ink-story bg-background text-foreground relative isolate">
       <noscript>
         <style>{`
           .ink-story__track { height: auto; }
@@ -170,25 +172,28 @@ export const Hero = ({ children }: { children: ReactNode }) => {
           .hero-copy [data-hero-intro] { animation: none; }
         `}</style>
       </noscript>
-      <div className="ink-story__track">
-        <div ref={pinSpacerRef} className="ink-story__pin">
+      <div className="ink-story__track relative">
+        <div ref={pinSpacerRef} className="h-full">
           <section
             ref={stageRef}
-            className="hero-shell ink-story__stage"
+            className="ink-story__stage bg-background relative h-svh min-h-140 overflow-clip"
             aria-labelledby="hero-title"
           >
-            <div className="ink-media" aria-hidden="true">
+            <div
+              className="ink-media pointer-events-none absolute aspect-square mix-blend-lighten"
+              aria-hidden="true"
+            >
               <Image
                 src="/videos/koi-poster.webp"
                 alt=""
                 fill
                 preload
                 sizes="(max-width: 767px) 100vw, (max-width: 1200px) 78vw, 1060px"
-                className="ink-media__poster"
+                className="absolute inset-0 size-full object-contain"
               />
               <video
                 ref={videoRef}
-                className="ink-media__video"
+                className="ink-media__video absolute inset-0 size-full object-contain opacity-0"
                 width="1080"
                 height="1080"
                 muted
@@ -200,30 +205,47 @@ export const Hero = ({ children }: { children: ReactNode }) => {
               />
             </div>
 
-            <div className="hero-copy">
-              <h1 id="hero-title" className="hero-title sedwick" data-hero-intro>
+            <div className="hero-copy absolute top-1/4 left-(--scene-gutter) z-1">
+              <h1 id="hero-title" className="hero-title" data-hero-intro>
                 <span>Neon</span> <span>Tattoo</span>
                 <span className="sr-only"> — тату-студия в Кишинёве</span>
               </h1>
-              <p className="hero-description" data-hero-intro>
+              <p
+                className="hero-description text-text-secondary mt-4.5 max-w-90 lg:mt-8"
+                data-hero-intro
+              >
                 Тату-студия в Кишинёве.
                 <br />
                 Индивидуальные эскизы и обучение.
               </p>
-              <div className="hero-actions" data-hero-intro>
-                <a href="tel:+37379146506" className="booking-button hero-booking">
-                  Обсудить идею
-                </a>
-                <a href="#portfolio" className="hero-work-link">
+              <div
+                className="hero-actions mt-6 flex flex-wrap items-center gap-4.5 lg:mt-7 lg:gap-6"
+                data-hero-intro
+              >
+                <CustomLink
+                  href="tel:+37379146506"
+                  className="hero-booking min-h-13 px-6"
+                  text="Обсудить идею"
+                />
+                <a
+                  href="#portfolio"
+                  className="hero-work-link pointer-fine:hover:text-primary-hover text-primary ease-control focus-visible:rounded-link inline-flex min-h-11 items-center justify-center text-sm/normal font-semibold transition-[color] duration-180"
+                >
                   Наши работы
                 </a>
               </div>
             </div>
 
-            <p className="hero-scroll" data-hero-furniture>
+            <p
+              className="hero-scroll text-muted-foreground absolute bottom-9 left-(--scene-gutter) flex min-h-11 items-center text-xs/normal tracking-[0.02em]"
+              data-hero-furniture
+            >
               Индивидуальные татуировки в Кишинёве
             </p>
-            <p className="hero-disciplines" data-hero-furniture>
+            <p
+              className="text-muted-foreground absolute right-(--scene-gutter) bottom-12.5 hidden gap-3 text-xs/normal lg:flex"
+              data-hero-furniture
+            >
               Татуировки <span aria-hidden="true">/</span> Пирсинг <span aria-hidden="true">/</span>{" "}
               Перманент
             </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { CustomLink } from "@/components/site-ui/CustomLink";
 import {
   Sheet,
   SheetClose,
@@ -88,12 +89,12 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
               <p className="text-sm font-bold uppercase">Связаться с нами</p>
               <p className="text-sm leading-relaxed">
                 <SheetClose asChild>
-                  <a
+                  <CustomLink
                     href="tel:+37379146506"
-                    className="text-link bg-secondary inline-flex min-h-11 items-center px-2"
-                  >
-                    +373 79 146 506
-                  </a>
+                    className="bg-secondary inline-flex min-h-11 items-center px-2"
+                    text="+373 79 146 506"
+                    variant="text"
+                  />
                 </SheetClose>
                 <br />
                 <span className="text-xs">(Telegram / WhatsApp / Viber)</span>
@@ -106,14 +107,14 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
                 <p className="mt-2 text-sm">
                   Instagram:{" "}
                   <SheetClose asChild>
-                    <a
+                    <CustomLink
                       href="https://instagram.com/trinko_tattoo"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-link bg-secondary inline-flex min-h-11 items-center px-2"
-                    >
-                      @TrinkoTattoo
-                    </a>
+                      className="bg-secondary inline-flex min-h-11 items-center px-2"
+                      text="@TrinkoTattoo"
+                      variant="text"
+                    />
                   </SheetClose>
                 </p>
               </div>

@@ -1,3 +1,5 @@
+import { CustomLink } from "@/components/site-ui/CustomLink";
+
 type PackageCardProps = {
   price: number;
   title: string;
@@ -30,18 +32,16 @@ export const PackageCard = ({ price, title, service }: PackageCardProps) => {
       </div>
 
       <div className="space-y-3 px-6 pb-6">
-        <a
+        <CustomLink
           href="https://t.me/Trinkonfox"
-          className="booking-button booking-button--secondary w-full"
+          className="w-full"
           target="_blank"
           rel="noreferrer noopener"
-        >
-          Telegram
-        </a>
+          text="Telegram"
+          variant="secondary"
+        />
 
-        <a href="tel:+37379146506" className="booking-button w-full">
-          +37379146506
-        </a>
+        <CustomLink href="tel:+37379146506" className="w-full" text="+37379146506" />
       </div>
     </div>
   );

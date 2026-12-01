@@ -1,7 +1,7 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
-import { Roboto, Sedgwick_Ave_Display } from "next/font/google";
+import { Caveat, Roboto, Sedgwick_Ave_Display } from "next/font/google";
 import Script from "next/script";
 
 import { NeonTattooJsonLd } from "../lib/seo/jsonld";
@@ -15,6 +15,12 @@ const sedwick = Sedgwick_Ave_Display({
   variable: "--font-sedwick",
 });
 
+const heading = Caveat({
+  subsets: ["latin", "cyrillic"],
+  weight: "700",
+  variable: "--font-heading",
+});
+
 const roboto = Roboto({
   subsets: ["cyrillic"],
   variable: "--font-roboto",
@@ -22,8 +28,10 @@ const roboto = Roboto({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className="scroll-smooth">
-      <body className={`${roboto.variable} ${sedwick.variable} roboto antialiased`}>
+    <html lang="ru" className="motion-safe:scroll-smooth">
+      <body
+        className={`${roboto.variable} ${sedwick.variable} ${heading.variable} ${roboto.className} antialiased`}
+      >
         <script
           id="jsonld-schema"
           type="application/ld+json"

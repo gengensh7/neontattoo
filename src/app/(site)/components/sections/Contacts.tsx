@@ -1,3 +1,4 @@
+import { CustomLink } from "@/components/site-ui/CustomLink";
 import { STUDIO_MAP_URL } from "@/lib/config";
 
 import Map from "../ui/Map";
@@ -10,7 +11,9 @@ export const Contacts = () => {
     >
       <div className="border-border border-t pt-16 md:pt-24">
         <div className="container flex flex-col items-center justify-center gap-6 text-center">
-          <h2 className="text-4xl font-semibold uppercase md:text-6xl">Как нас найти</h2>
+          <h2 className="text-foreground font-headline text-display-compact leading-display-compact tracking-display text-shadow-display lg:text-display lg:leading-display wide-low:text-display-low wide-short:text-display-short wide-short:leading-display-short m-0 max-w-full font-bold text-balance">
+            Как нас найти
+          </h2>
           <p className="text-muted-foreground">Индивидуальные тату только у нас</p>
         </div>
       </div>
@@ -28,40 +31,40 @@ export const Contacts = () => {
 
           <address className="flex flex-col gap-2 not-italic">
             <h3 className="text-sm font-bold uppercase">Наша студия</h3>
-            <a
+            <CustomLink
               href={STUDIO_MAP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-link inline-flex min-h-11 w-fit items-center"
-            >
-              ул. Тигина 65 , Кишинёв (ниже Центрального автовокзала)
-            </a>
+              className="inline-flex min-h-11 w-fit items-center"
+              text="ул. Тигина 65 , Кишинёв (ниже Центрального автовокзала)"
+              variant="text"
+            />
           </address>
 
           <div className="flex flex-col gap-2">
             <h3 className="text-sm font-bold uppercase">Социальные сети</h3>
             <p>
               Instagram:{" "}
-              <a
+              <CustomLink
                 href="https://instagram.com/trinko_tattoo"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="text-link bg-secondary inline-flex min-h-11 items-center px-2"
-              >
-                @TrinkoTattoo
-              </a>
+                className="bg-secondary inline-flex min-h-11 items-center px-2"
+                text="@TrinkoTattoo"
+                variant="text"
+              />
             </p>
           </div>
 
           <div className="flex flex-col gap-2">
             <h3 className="text-sm font-bold uppercase">Связаться с нами</h3>
             <p>
-              <a
+              <CustomLink
                 href="tel:+37379146506"
-                className="text-link bg-secondary inline-flex min-h-11 items-center px-2"
-              >
-                +373 79 146 506
-              </a>
+                className="bg-secondary inline-flex min-h-11 items-center px-2"
+                text="+373 79 146 506"
+                variant="text"
+              />
               <br />
               <span className="text-muted-foreground">(Telegram / WhatsApp / Viber)</span>
             </p>

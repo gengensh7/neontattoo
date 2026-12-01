@@ -1,7 +1,7 @@
 "use client";
-import Link from "next/link";
 
 import { Button } from "@/components/site-ui/button";
+import { CustomLink } from "@/components/site-ui/CustomLink";
 
 export default function Error({ error, reset }: { error: Error; reset: () => void }) {
   return (
@@ -20,18 +20,16 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
           <Button onClick={reset} className="w-full font-bold">
             Попробовать ещё раз
           </Button>
-          <Link href="/" className="booking-button booking-button--secondary w-full">
-            На главную
-          </Link>
+          <CustomLink href="/" className="w-full" text="На главную" variant="secondary" />
           <div className="border-border border-t pt-6">
             <p className="text-muted-foreground text-sm">
               Проблема остаётся?
-              <a
+              <CustomLink
                 href="https://t.me/d0nt_sell"
-                className="text-link bg-secondary ml-2 inline-flex min-h-11 items-center px-2"
-              >
-                Напишите нам
-              </a>
+                className="bg-secondary ml-2 inline-flex min-h-11 items-center px-2"
+                text="Напишите нам"
+                variant="text"
+              />
             </p>
           </div>
         </div>

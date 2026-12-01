@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { CustomLink } from "@/components/site-ui/CustomLink";
 import { STUDIO_MAP_URL } from "@/lib/config";
 
 export default function NeonMap() {
@@ -52,14 +53,14 @@ export default function NeonMap() {
         />
       )}
       {status === "error" && (
-        <a
+        <CustomLink
           href={STUDIO_MAP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="studio-map__fallback text-link absolute inset-0 z-1000 grid place-items-center p-6 text-center"
-        >
-          Карта недоступна. Открыть адрес в Google Maps
-        </a>
+          className="studio-map__fallback bg-secondary link-hover:bg-surface-raised absolute inset-0 z-1000 grid place-items-center p-6 text-center"
+          text="Карта недоступна. Открыть адрес в Google Maps"
+          variant="text"
+        />
       )}
     </div>
   );
