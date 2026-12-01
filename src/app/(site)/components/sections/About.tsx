@@ -3,29 +3,7 @@ import Image from "next/image";
 import { FadeContent, ScrollFloat } from "@/components/shared/TypographyMotion";
 
 import { AboutIntro } from "./AboutIntro";
-
-const principles = [
-  {
-    title: "Наш подход",
-    description:
-      "Мы работаем с идеями, а не шаблонами. Каждый проект начинается с диалога и понимания того, что действительно подходит именно вам.",
-  },
-  {
-    title: "Опыт и практика",
-    description:
-      "За нашими работами стоит реальный опыт, уверенная техника и постоянное развитие в современных стилях татуировки.",
-  },
-  {
-    title: "Честная стоимость",
-    description:
-      "Мы предлагаем понятные и обоснованные цены без скрытых доплат, вы заранее понимаете результат и стоимость работы.",
-  },
-  {
-    title: "Внимание к деталям",
-    description:
-      "Форма, композиция, линии и пропорции, мы уделяем внимание мелочам, которые в итоге создают цельную и гармоничную работу.",
-  },
-];
+import { AboutPrinciples } from "./AboutPrinciples";
 
 export const About = () => {
   return (
@@ -94,30 +72,7 @@ export const About = () => {
         </div>
       </AboutIntro>
 
-      <div className="border-primary-strong/50 mx-auto mt-14 grid max-w-360 gap-9 border-t pt-8 md:mt-20 md:gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-0 lg:pt-12">
-        <FadeContent>
-          <p className="text-foreground max-w-[17ch] text-3xl/tight font-medium tracking-tight text-balance md:text-4xl/tight lg:col-span-4 lg:pr-8 xl:text-5xl/tight">
-            Каждый проект начинается{" "}
-            <span className="text-primary whitespace-nowrap">с вашей идеи.</span>
-          </p>
-        </FadeContent>
-        <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:col-span-7 lg:col-end-13">
-          {principles.map(({ title, description }) => (
-            <div key={title}>
-              <ScrollFloat>
-                <h3 className="text-foreground text-xl/tight font-semibold tracking-tight md:text-2xl/tight">
-                  {title}
-                </h3>
-              </ScrollFloat>
-              <FadeContent>
-                <p className="text-text-secondary mt-3 max-w-[44ch] text-base/relaxed lg:text-lg/relaxed">
-                  {description}
-                </p>
-              </FadeContent>
-            </div>
-          ))}
-        </div>
-      </div>
+      <AboutPrinciples />
     </section>
   );
 };
