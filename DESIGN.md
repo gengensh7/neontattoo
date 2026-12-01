@@ -110,9 +110,11 @@ Never replace status colors with gold or burgundy. Pair any status with a clear 
 
 Project-owned classes use lowercase kebab-case with one hyphen between words, as in `site-header-glass` and `ink-story-stage`. A named class belongs on an element when CSS or JavaScript needs to select it. Library-owned selectors follow the library's spelling.
 
-Use standard spacing and type utilities directly in the component, such as `gap-4`, `p-6`, and `text-sm`. Match both font size and line height when migrating text. Use semantic colors such as `text-text-secondary` and `bg-surface-raised`. The Hero and section headings share display size, leading, tracking, and shadow tokens. Each section applies those utilities directly to its heading.
+Use one project `container` per section's content. Its built-in width and side padding align the gallery, services and neighboring sections. The heading row and the service deck span the same content edges. Keep the container free of additional width caps, fractional outer wrappers and extra side gutters. Photographs and text can share space inside that width.
 
-Keep exact fluid dimensions and viewport conditions wherever the composition depends on them. The global stylesheet owns document defaults, keyboard focus defaults, library overrides, and coordinated effects. The Hero track, sticky-to-pinned handoff, video readiness, and reduced-motion rules must work from the first styled paint. Liquid Glass and the GSAP pill transforms also depend on their CSS geometry. Compare the rendered states before and after moving these boundaries.
+Compose ordinary layouts with flex, wrapping, standard column widths, spacing and breakpoint utilities. Use `gap-4`, `mt-6`, `mb-4`, `p-6`, `h-44 sm:h-52` and `text-3xl lg:text-6xl` as examples. Avoid custom grid tracks, character-width caps, hand-tuned offsets and per-component fluid size formulas. The Tailwind-first rules in AGENTS.md apply to new work and edits to existing sections.
+
+Use semantic colors such as `text-text-secondary` and `bg-surface-raised`. Section headings use the shared display size, leading, tracking and shadow tokens. The existing Hero track, Liquid Glass and header handoff retain their coordinated geometry in the global stylesheet. Scroll effects measure the rendered layout when they need exact travel distances.
 
 Booking actions use `<CustomLink href="…" text="…" />`. Use `variant="secondary"` for an outlined action and `variant="text"` for an inline contact link. The component owns the shared hover, pressed, and reduced-motion styles. Callers supply local dimensions and spacing through Tailwind utilities.
 
@@ -135,7 +137,7 @@ Use the two components from `src/components/shared/TypographyMotion.tsx` around 
 
 ## Layout
 
-- The container is centered with 16px horizontal padding. Gallery photographs follow a vertical wave with space on either side for the copy. Reduced motion lays out the portfolio in two columns, three from 768px and four from 1280px. Packages use one/two/four columns at default/640px/1280px.
+- The container is centered with 16px horizontal padding. Gallery photographs follow a vertical wave with space on either side for the copy. Reduced motion lays out the portfolio in two columns, three from 768px and four from 1280px. Services use a full-container column of cards. At 768px the photograph and details sit side by side within each card.
 - Sections commonly use 64px vertical spacing, increasing to 96px at 768px. Common section gaps are 40px; cards usually use 24px padding, with 16px on the small course card before 640px.
 - The Hero is `100svh`, with a wide desktop scene and a stacked scene below 1024px. Keep CTA labels readable at narrow and short viewport sizes.
 
@@ -177,9 +179,13 @@ Keep generated shadcn files in `src/components/ui/` unchanged. Shared project co
 - At reduced motion or viewport heights below 560px, the video is not downloaded and the long track/pin is disabled. Without JavaScript, the poster and normal content flow remain. GSAP scopes revert on cleanup.
 - The lower Hero caption is plain local-service text, not a scroll control.
 
+### Services
+
+The four cards pair real studio photographs with starting prices, service lists and the existing booking links. One ScrollTrigger pins a viewport tall enough for one complete card and its exposed edges. The active card stays still for reading between transitions. During a transition the next card slides into that viewport while the previous one recedes. Fine pointers add a shallow tilt and a champagne highlight. Keyboard focus brings the relevant card into view. Reduced motion, viewports too short for a complete card and JavaScript-free rendering use normal document flow.
+
 ### Gallery, map, and fields
 
-- **Gallery.** The introduction and portfolio share ten unfiltered studio photographs and one on-demand PhotoSwipe collection. Each print rotates through a 900px perspective and faces the visitor at mid-screen. A single ScrollTrigger drives the sequence in both directions. Compact viewports use shallower turns and depth. Keyboard focus flattens the selected print. The motion follows [Codrops Variation 2](https://github.com/codrops/RotatingOnScrollAnimations/blob/main/js/index2.js).
+- **Gallery.** The introduction and portfolio share ten unfiltered studio photographs and one on-demand PhotoSwipe collection. Each print rotates continuously within Tailwind's `perspective-midrange` and faces the visitor at its greatest depth halfway through the turn. Adjacent prints have a positive gap. A single ScrollTrigger drives the sequence in both directions. Compact viewports use shallower turns and depth. Keyboard focus flattens the selected print. The original motion reference is [Codrops Variation 2](https://github.com/codrops/RotatingOnScrollAnimations/blob/main/js/index2.js).
 - **Map:** Leaflet initializes near the viewport with standard OpenStreetMap tiles and the default Leaflet marker, shadow, popup, and controls. Keep attribution visible and linked. A map failure still offers Google Maps.
 - **Forms:** there is no live booking form. Shared field styles cover surfaces, placeholders, focus, and invalid states. Action buttons support keyboard focus, disabled, and pressed states.
 

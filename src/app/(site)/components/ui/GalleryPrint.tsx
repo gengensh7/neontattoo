@@ -20,12 +20,19 @@ export function GalleryPrint({ photo, wave, className }: Props) {
   return (
     <div
       data-gallery-frame
-      style={wave === undefined ? undefined : ({ "--wave": wave } as CSSProperties)}
-      className={cn(
-        "relative aspect-4/5 perspective-[900px]",
+      style={
         wave === undefined
-          ? "w-[min(68vw,29rem)] md:w-[clamp(19.5rem,36vw,29rem)]"
-          : "w-full motion-safe:w-[min(67vw,23rem)] motion-safe:translate-x-[calc(var(--wave)*12cqw)] motion-safe:md:w-[clamp(18.75rem,26vw,23rem)] motion-safe:md:translate-x-[calc(var(--wave)*21cqw)]",
+          ? undefined
+          : ({
+              "--wave-offset": `${wave * 12}%`,
+              "--wave-wide-offset": `${wave * 21}%`,
+            } as CSSProperties)
+      }
+      className={cn(
+        "relative aspect-4/5 perspective-midrange",
+        wave === undefined
+          ? "w-2/3 sm:w-80 lg:w-96 xl:w-112"
+          : "w-2/3 motion-safe:left-(--wave-offset) motion-reduce:w-1/2 motion-reduce:p-2 sm:w-76 motion-safe:md:left-(--wave-wide-offset) motion-reduce:md:w-1/3 lg:w-80 xl:w-92 motion-reduce:xl:w-1/4",
         className
       )}
     >
@@ -44,8 +51,8 @@ export function GalleryPrint({ photo, wave, className }: Props) {
           fill
           sizes={
             wave === undefined
-              ? "(min-width: 768px) clamp(312px, 36vw, 464px), 68vw"
-              : "(prefers-reduced-motion: reduce) and (min-width: 1280px) 22vw, (prefers-reduced-motion: reduce) and (min-width: 768px) 29vw, (prefers-reduced-motion: reduce) 46vw, (min-width: 768px) clamp(300px, 26vw, 368px), 67vw"
+              ? "(min-width: 1280px) 448px, (min-width: 1024px) 384px, (min-width: 640px) 320px, 67vw"
+              : "(prefers-reduced-motion: reduce) and (min-width: 1280px) 25vw, (prefers-reduced-motion: reduce) and (min-width: 768px) 33vw, (prefers-reduced-motion: reduce) 50vw, (min-width: 1280px) 368px, (min-width: 1024px) 320px, (min-width: 640px) 304px, 67vw"
           }
           className="object-cover"
         />

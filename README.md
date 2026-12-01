@@ -27,7 +27,7 @@ The homepage is composed in `src/app/(site)/page.tsx`. Generated shadcn primitiv
 
 ## Design-system maintenance
 
-Use lowercase kebab-case for project-owned CSS classes. The [Tailwind-first rules](AGENTS.md#tailwind-first-styling) cover selector changes, token cleanup, and library defaults. The [design guide](DESIGN.md#tailwind-first-implementation) explains which styles belong in components and which belong in global CSS.
+Use one full-width project `container` for section content and standard responsive Tailwind utilities for layout, type and spacing. Keep project-owned class names in lowercase kebab-case. See the [Tailwind-first rules](AGENTS.md#tailwind-first-styling) and the [design guide](DESIGN.md#tailwind-first-implementation).
 
 `src/app/globals.css` owns semantic CSS variables and Tailwind aliases. Use near-black `background`/`secondary`, ivory `foreground`, champagne `primary`/`primary-hover`, and the restrained burgundy `accent-surface`; see DESIGN for exact values and supported status tokens. Do not duplicate color literals in components. The static web manifest's literal theme/background values must match the CSS background token.
 

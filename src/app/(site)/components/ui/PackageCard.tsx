@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { CustomLink } from "@/components/shared/CustomLink";
 import { FadeContent, ScrollFloat } from "@/components/shared/TypographyMotion";
 
@@ -5,51 +7,73 @@ type PackageCardProps = {
   price: number;
   title: string;
   service: string[];
+  photo: { src: string; alt: string; position: string };
 };
 
-export const PackageCard = ({ price, title, service }: PackageCardProps) => {
-  return (
-    <div className="bg-card text-card-foreground border-border hover:border-primary-strong focus-within:border-primary flex flex-col overflow-hidden rounded-xl border transition-colors duration-200">
-      <div className="bg-surface-raised py-8 text-center">
-        <FadeContent>
-          <p className="text-4xl font-bold tabular-nums">от {price} лей</p>
-        </FadeContent>
+export const PackageCard = ({ price, title, service, photo }: PackageCardProps) => (
+  <article className="service-card relative origin-top perspective-distant">
+    <div className="service-surface group/card text-card-foreground from-surface-raised via-card to-secondary border-primary/30 focus-within:border-ring shadow-background/80 relative flex flex-col rounded-xl border bg-linear-135 shadow-2xl transform-3d md:flex-row">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl"
+      >
+        <div className="service-light from-primary/15 absolute -top-1/2 left-1/4 size-full bg-radial to-transparent to-65%" />
       </div>
-
-      <div className="border-b px-6 py-4">
+      <div className="relative flex h-44 items-start px-5 py-4 transform-3d sm:h-52 sm:px-7 md:h-auto md:w-1/2 md:p-8 lg:p-10">
+        <div className="bg-surface-raised absolute inset-0 overflow-hidden rounded-t-xl md:rounded-tr-none md:rounded-bl-xl">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(min-width: 1536px) 752px, (min-width: 768px) 50vw, 100vw"
+            className="object-cover saturate-75"
+            style={{ objectPosition: photo.position }}
+          />
+          <div
+            aria-hidden="true"
+            className="from-background/90 via-background/30 absolute inset-0 bg-linear-to-b to-transparent"
+          />
+        </div>
         <ScrollFloat>
-          <h3 className="text-center text-xl font-semibold">{title}</h3>
+          <h3 className="text-foreground relative text-3xl leading-none font-medium tracking-tight text-balance transition-transform duration-200 md:text-4xl lg:text-6xl motion-safe:md:pointer-fine:group-hover/card:translate-z-2">
+            {title}
+          </h3>
         </ScrollFloat>
       </div>
 
-      <div className="grow px-6 py-6">
-        <ul className="text-text-secondary space-y-3">
-          {service.map((item, index) => (
-            <li key={index} className="flex items-baseline gap-3">
-              <span
-                aria-hidden="true"
-                className="bg-primary-strong size-1.5 shrink-0 rounded-full"
-              />
-              <FadeContent>
-                <span>{item}</span>
-              </FadeContent>
-            </li>
+      <div className="relative flex flex-col justify-center gap-4 p-5 transform-3d sm:px-7 md:w-1/2 md:gap-5 md:p-8 lg:gap-6 lg:p-12">
+        <FadeContent>
+          <p className="text-primary flex items-baseline gap-2 whitespace-nowrap transition-transform duration-200 md:gap-3 motion-safe:md:pointer-fine:group-hover/card:translate-z-3">
+            <span className="text-base md:text-lg">от</span>{" "}
+            <span className="text-5xl leading-none font-light tracking-tight tabular-nums md:text-6xl lg:text-7xl">
+              {price}
+            </span>{" "}
+            <span className="text-xl font-light md:text-2xl">лей</span>
+          </p>
+        </FadeContent>
+        <ul className="text-text-secondary border-primary/20 marker:text-primary-strong flex list-disc flex-col gap-1 border-t pt-4 pl-4 text-base/snug md:gap-1.5 md:pt-5 md:leading-6">
+          {service.map(item => (
+            <FadeContent key={item}>
+              <li>{item}</li>
+            </FadeContent>
           ))}
         </ul>
-      </div>
-
-      <div className="space-y-3 px-6 pb-6">
-        <CustomLink
-          href="https://t.me/Trinkonfox"
-          className="w-full"
-          target="_blank"
-          rel="noreferrer noopener"
-          text="Telegram"
-          variant="secondary"
-        />
-
-        <CustomLink href="tel:+37379146506" className="w-full" text="+37379146506" />
+        <div className="flex flex-wrap gap-2.5 transition-transform duration-200 motion-safe:md:pointer-fine:group-hover/card:translate-z-1">
+          <CustomLink
+            href="https://t.me/Trinkonfox"
+            target="_blank"
+            rel="noopener noreferrer"
+            text="Telegram"
+            variant="secondary"
+            className="px-4 sm:px-5"
+          />
+          <CustomLink href="tel:+37379146506" text="+37379146506" className="px-4 sm:px-5" />
+        </div>
       </div>
     </div>
-  );
-};
+    <div
+      aria-hidden="true"
+      className="service-shade bg-background pointer-events-none absolute inset-0 rounded-xl opacity-0"
+    />
+  </article>
+);

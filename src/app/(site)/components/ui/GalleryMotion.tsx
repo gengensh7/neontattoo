@@ -32,7 +32,7 @@ export function GalleryMotion({ children }: { children: ReactNode }) {
             roll: (compact ? 24 : 46) * Math.cos(index * 2.2 + 0.7),
             start: 0,
             span: 1,
-            previous: -1,
+            previous: NaN,
           })
         );
         if (!frames.length) return;
