@@ -37,7 +37,7 @@ export const About = () => {
           </FadeContent>
         </div>
 
-        <div className="about-portraits relative isolate ml-auto aspect-square w-full max-w-144 md:col-span-5 md:col-end-13 md:row-start-1 md:max-w-none lg:col-span-6 lg:col-end-13">
+        <div className="about-portraits relative isolate ml-auto aspect-square w-full max-w-xl md:col-span-5 md:col-end-13 md:row-start-1 md:max-w-none lg:col-span-6 lg:col-end-13">
           <div className="about-print-main bg-secondary absolute top-0 right-0 aspect-4/5 w-[71%] overflow-hidden rounded-lg">
             <Image
               src="/images/about-neon-tattoo-studio-1.webp"

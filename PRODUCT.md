@@ -10,7 +10,7 @@ A Russian-language tattoo studio website in Chișinău introduces the studio's w
 
 ## Implemented experience
 
-- One homepage: cinematic ink-to-koi Hero, studio advantages, process information, an eight-image portfolio/lightbox, service cards, training course, contacts, and map. Navigation links to sections; a mobile Sheet provides the same destinations.
+- The homepage includes the cinematic ink-to-koi Hero, studio advantages, a ten-photo scroll gallery with process information and full-size viewing, service cards, training course, contacts, and map. Navigation links to sections. The mobile Sheet provides the same destinations.
 - The fixed header retains Liquid Glass, its full-width-to-capsule handoff, and Pill Nav. GSAP ScrollTrigger connects Hero and About. Reduced-motion, video-poster, no-JavaScript, and map fallbacks remain available.
 - Starting service prices: small tattoo 300 MDL, large tattoo 1200 MDL, permanent makeup 900 MDL, piercing 150 MDL. The page describes individual project pricing. Source: `sections/mocks/mocks.ts`.
 - Individual training costs €450 for seven days: one theoretical day and six practical days. The program, materials, bonuses, diploma details, and stated benefits are in `Course.tsx`.

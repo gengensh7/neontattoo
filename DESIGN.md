@@ -121,7 +121,7 @@ Booking actions use `<CustomLink href="…" text="…" />`. Use `variant="second
 - Roboto carries body copy, controls, and smaller `h3`/`h4` subheadings. Preserve the original Sedgwick Ave Display 400 on the NeonTattoo Hero wordmark. Russian section titles use Caveat 700 because Sedgwick has no Cyrillic glyphs. All three families are loaded through `next/font/google` in `src/app/layout.tsx`; do not replace the brand face when adjusting section typography.
 - Write native `h1`/`h2` elements directly in each section, without a shared Heading component. Use one `h1` with `.hero-title` for NeonTattoo and native `h2` elements for advantages, galleries, process, services, course, and contacts. Write the complete Tailwind typography utilities separately on every `h2`; do not use a shared heading class or reusable class string. Keep responsive sizes, line heights, tracking, color, and shadow aligned with the Hero’s own CSS in `src/app/globals.css`; their font families and weights are intentionally distinct. Use sentence case, including “Курсы тату” and “Наши услуги”, without uppercase transforms.
 - The frontmatter display values apply equally to the Hero and section titles at the same viewport. Below 1024px all use `clamp(56px, 16.8vw, 88px)` and a 1.1 line height. At widths of at least 768px and heights up to 700px all use 88px; below 560px height this becomes `clamp(52px, 16svh, 72px)` with a 0.96 line height. Only the Hero controls its two-word composition separately. Section titles use balanced natural wrapping, without forced line breaks.
-- Long section titles need sufficient layout width: the gallery introduction spans its full grid above the photographs and prose, rather than forcing the shared display size into one narrow column.
+- The gallery introduction pairs its two-line title and prose with the opening print on wide screens. On phones, the title, print and prose follow in reading order.
 - Supporting descriptions sit below headings. Hero prose uses 17px / 1.65 on desktop and 15px / 1.6 below 1024px. Booking labels use the frontmatter label role; desktop navigation uses 14px at weight 500.
 - Pricing numerals use tabular figures. Removed image flourishes do not need replacement ornament.
 
@@ -135,7 +135,7 @@ Use the two components from `src/components/shared/TypographyMotion.tsx` around 
 
 ## Layout
 
-- The container is centered with 16px horizontal padding; preserve readable line lengths and generous separation. Portfolio uses one/two/four columns at default/768px/1536px; packages use one/two/four at default/640px/1280px.
+- The container is centered with 16px horizontal padding. Gallery photographs follow a vertical wave with space on either side for the copy. Reduced motion lays out the portfolio in two columns, three from 768px and four from 1280px. Packages use one/two/four columns at default/640px/1280px.
 - Sections commonly use 64px vertical spacing, increasing to 96px at 768px. Common section gaps are 40px; cards usually use 24px padding, with 16px on the small course card before 640px.
 - The Hero is `100svh`, with a wide desktop scene and a stacked scene below 1024px. Keep CTA labels readable at narrow and short viewport sizes.
 
@@ -179,7 +179,7 @@ Keep generated shadcn files in `src/components/ui/` unchanged. Shared project co
 
 ### Gallery, map, and fields
 
-- **Gallery:** original tattoo photos remain unfiltered; PhotoSwipe is dynamically imported. Its backdrop, controls, focus, and error text use semantic tokens. Functional navigation arrows remain.
+- **Gallery.** The introduction and portfolio share ten unfiltered studio photographs and one on-demand PhotoSwipe collection. Each print rotates through a 900px perspective and faces the visitor at mid-screen. A single ScrollTrigger drives the sequence in both directions. Compact viewports use shallower turns and depth. Keyboard focus flattens the selected print. The motion follows [Codrops Variation 2](https://github.com/codrops/RotatingOnScrollAnimations/blob/main/js/index2.js).
 - **Map:** Leaflet initializes near the viewport with standard OpenStreetMap tiles and the default Leaflet marker, shadow, popup, and controls. Keep attribution visible and linked. A map failure still offers Google Maps.
 - **Forms:** there is no live booking form. Shared field styles cover surfaces, placeholders, focus, and invalid states. Action buttons support keyboard focus, disabled, and pressed states.
 

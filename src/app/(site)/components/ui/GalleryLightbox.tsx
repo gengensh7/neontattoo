@@ -3,7 +3,10 @@
 import type PhotoSwipeLightbox from "photoswipe/lightbox";
 import { type ComponentProps, type MouseEvent, useEffect, useRef } from "react";
 
-export function GalleryLightbox(props: ComponentProps<"div">) {
+export function GalleryLightbox({
+  itemSelector = "a",
+  ...props
+}: ComponentProps<"div"> & { itemSelector?: string }) {
   const lightbox = useRef<PhotoSwipeLightbox | null>(null);
 
   useEffect(() => {
@@ -12,7 +15,10 @@ export function GalleryLightbox(props: ComponentProps<"div">) {
 
   async function open(event: MouseEvent<HTMLDivElement>) {
     const gallery = event.currentTarget;
-    const link = event.target instanceof Element ? event.target.closest("a") : null;
+    const link =
+      event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>(itemSelector)
+        : null;
     if (
       !link ||
       event.button !== 0 ||
@@ -23,13 +29,13 @@ export function GalleryLightbox(props: ComponentProps<"div">) {
     )
       return;
     event.preventDefault();
-    const index = Array.from(gallery.querySelectorAll("a")).indexOf(link);
+    const index = Array.from(gallery.querySelectorAll(itemSelector)).indexOf(link);
     const point = event.clientX || event.clientY ? { x: event.clientX, y: event.clientY } : null;
 
     try {
       const { createLightbox } = await import("./createLightbox");
       if (!gallery.isConnected) return;
-      lightbox.current ??= createLightbox(gallery);
+      lightbox.current ??= createLightbox(gallery, itemSelector);
       lightbox.current.loadAndOpen(index, { gallery }, point);
     } catch {
       if (gallery.isConnected) window.location.assign(link.href);
