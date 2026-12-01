@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { FadeContent, ScrollFloat } from "@/components/shared/TypographyMotion";
+
 import { AboutIntro } from "./AboutIntro";
 
 const principles = [
@@ -35,22 +37,26 @@ export const About = () => {
       <AboutIntro>
         <div
           className="relative z-10 md:col-span-7 md:col-start-1 md:row-start-1 md:self-center lg:pb-16"
-          data-about-reveal
+          data-about-handoff
         >
-          <h2
-            id="about-title"
-            className="text-foreground font-headline text-display-compact leading-display-compact tracking-display text-shadow-display lg:text-display lg:leading-display wide-low:text-display-low wide-short:text-display-short wide-short:leading-display-short m-0 max-w-min font-bold text-balance"
-          >
-            <span className="inline-block align-top">
-              <span className="about-title-line block">Наши</span>
-            </span>{" "}
-            <span className="inline-block align-top">
-              <span className="about-title-line block">преимущества</span>
-            </span>
-          </h2>
-          <p className="text-text-secondary mt-5 max-w-[31ch] text-lg/relaxed lg:mt-8 lg:text-xl/relaxed">
-            Тату-салон Neon Tattoo в Кишинёве, индивидуальные эскизы и обучение.
-          </p>
+          <ScrollFloat playback="scene">
+            <h2
+              id="about-title"
+              className="text-foreground font-headline text-display-compact leading-display-compact tracking-display text-shadow-display lg:text-display lg:leading-display wide-low:text-display-low wide-short:text-display-short wide-short:leading-display-short m-0 max-w-min font-bold text-balance"
+            >
+              <span className="inline-block align-top" data-float-text>
+                Наши
+              </span>{" "}
+              <span className="inline-block align-top" data-float-text>
+                преимущества
+              </span>
+            </h2>
+          </ScrollFloat>
+          <FadeContent playback="scene">
+            <p className="text-text-secondary mt-5 max-w-[31ch] text-lg/relaxed lg:mt-8 lg:text-xl/relaxed">
+              Тату-салон Neon Tattoo в Кишинёве, индивидуальные эскизы и обучение.
+            </p>
+          </FadeContent>
         </div>
 
         <div className="about-portraits relative isolate ml-auto aspect-square w-full max-w-144 md:col-span-5 md:col-end-13 md:row-start-1 md:max-w-none lg:col-span-6 lg:col-end-13">
@@ -89,19 +95,25 @@ export const About = () => {
       </AboutIntro>
 
       <div className="border-primary-strong/50 mx-auto mt-14 grid max-w-360 gap-9 border-t pt-8 md:mt-20 md:gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-0 lg:pt-12">
-        <p className="text-foreground max-w-[17ch] text-3xl/tight font-medium tracking-tight text-balance md:text-4xl/tight lg:col-span-4 lg:pr-8 xl:text-5xl/tight">
-          Каждый проект начинается{" "}
-          <span className="text-primary whitespace-nowrap">с вашей идеи.</span>
-        </p>
+        <FadeContent>
+          <p className="text-foreground max-w-[17ch] text-3xl/tight font-medium tracking-tight text-balance md:text-4xl/tight lg:col-span-4 lg:pr-8 xl:text-5xl/tight">
+            Каждый проект начинается{" "}
+            <span className="text-primary whitespace-nowrap">с вашей идеи.</span>
+          </p>
+        </FadeContent>
         <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:col-span-7 lg:col-end-13">
           {principles.map(({ title, description }) => (
             <div key={title}>
-              <h3 className="text-foreground text-xl/tight font-semibold tracking-tight md:text-2xl/tight">
-                {title}
-              </h3>
-              <p className="text-text-secondary mt-3 max-w-[44ch] text-base/relaxed lg:text-lg/relaxed">
-                {description}
-              </p>
+              <ScrollFloat>
+                <h3 className="text-foreground text-xl/tight font-semibold tracking-tight md:text-2xl/tight">
+                  {title}
+                </h3>
+              </ScrollFloat>
+              <FadeContent>
+                <p className="text-text-secondary mt-3 max-w-[44ch] text-base/relaxed lg:text-lg/relaxed">
+                  {description}
+                </p>
+              </FadeContent>
             </div>
           ))}
         </div>

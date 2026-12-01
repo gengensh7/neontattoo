@@ -3,7 +3,7 @@
 import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
 
-import { CustomLink } from "@/components/site-ui/CustomLink";
+import { CustomLink } from "@/components/shared/CustomLink";
 
 import { Hamburger } from "./ui/Hamburger";
 import { Logo } from "./ui/Logo";

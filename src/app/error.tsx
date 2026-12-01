@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/components/site-ui/button";
-import { CustomLink } from "@/components/site-ui/CustomLink";
+import { CustomButton } from "@/components/shared/CustomButton";
+import { CustomLink } from "@/components/shared/CustomLink";
 
 export default function Error({ error, reset }: { error: Error; reset: () => void }) {
   return (
@@ -17,9 +17,9 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
           )}
         </div>
         <div className="flex flex-col gap-4">
-          <Button onClick={reset} className="w-full font-bold">
+          <CustomButton variant="retry" onClick={reset}>
             Попробовать ещё раз
-          </Button>
+          </CustomButton>
           <CustomLink href="/" className="w-full" text="На главную" variant="secondary" />
           <div className="border-border border-t pt-6">
             <p className="text-muted-foreground text-sm">

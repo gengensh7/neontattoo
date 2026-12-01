@@ -1,4 +1,5 @@
-import { CustomLink } from "@/components/site-ui/CustomLink";
+import { CustomLink } from "@/components/shared/CustomLink";
+import { FadeContent, ScrollFloat } from "@/components/shared/TypographyMotion";
 
 type PackageCardProps = {
   price: number;
@@ -10,11 +11,15 @@ export const PackageCard = ({ price, title, service }: PackageCardProps) => {
   return (
     <div className="bg-card text-card-foreground border-border hover:border-primary-strong focus-within:border-primary flex flex-col overflow-hidden rounded-xl border transition-colors duration-200">
       <div className="bg-surface-raised py-8 text-center">
-        <p className="text-4xl font-bold tabular-nums">от {price} лей</p>
+        <FadeContent>
+          <p className="text-4xl font-bold tabular-nums">от {price} лей</p>
+        </FadeContent>
       </div>
 
       <div className="border-b px-6 py-4">
-        <h3 className="text-center text-xl font-semibold">{title}</h3>
+        <ScrollFloat>
+          <h3 className="text-center text-xl font-semibold">{title}</h3>
+        </ScrollFloat>
       </div>
 
       <div className="grow px-6 py-6">
@@ -25,7 +30,9 @@ export const PackageCard = ({ price, title, service }: PackageCardProps) => {
                 aria-hidden="true"
                 className="bg-primary-strong size-1.5 shrink-0 rounded-full"
               />
-              <span>{item}</span>
+              <FadeContent>
+                <span>{item}</span>
+              </FadeContent>
             </li>
           ))}
         </ul>

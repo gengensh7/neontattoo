@@ -2,22 +2,16 @@
 
 import { lazy, Suspense, useState } from "react";
 
-import { Button } from "@/components/site-ui/button";
+import { CustomButton } from "@/components/shared/CustomButton";
 
 const MobileMenu = lazy(() => import("./MobileMenu"));
 
 export function Hamburger() {
   const [requested, setRequested] = useState(false);
   const trigger = (
-    <Button
-      type="button"
-      variant="outline"
-      className="site-header-menu flex h-11.5 px-5.5 py-0 font-bold lg:hidden"
-      aria-haspopup="dialog"
-      onClick={() => setRequested(true)}
-    >
+    <CustomButton variant="menu" aria-haspopup="dialog" onClick={() => setRequested(true)}>
       Меню
-    </Button>
+    </CustomButton>
   );
 
   if (!requested) return trigger;

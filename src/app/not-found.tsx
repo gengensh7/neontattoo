@@ -1,4 +1,4 @@
-import { CustomLink } from "@/components/site-ui/CustomLink";
+import { CustomLink } from "@/components/shared/CustomLink";
 
 export default function NotFound() {
   return (

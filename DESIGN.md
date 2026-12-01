@@ -125,6 +125,14 @@ Booking actions use `<CustomLink href="…" text="…" />`. Use `variant="second
 - Supporting descriptions sit below headings. Hero prose uses 17px / 1.65 on desktop and 15px / 1.6 below 1024px. Booking labels use the frontmatter label role; desktop navigation uses 14px at weight 500.
 - Pricing numerals use tabular figures. Removed image flourishes do not need replacement ornament.
 
+### Typography Motion System
+
+Every content heading from `h1` through `h6` uses Scroll Float. Whole words rise by 60% of their height, preserving the connected strokes in Caveat and the original wordmark. The reveal follows scroll from the bottom of the viewport to the 64% line with a 250ms scrub. Words share a 640ms base tween with `sine.out` easing and up to 180ms of stagger across the heading. [React Bits Scroll Float](https://reactbits.dev/text-animations/scroll-float)
+
+Paragraphs, prices, list entries, and captions use Fade Content. Each block fades once from 20% to full opacity in 640ms as its top enters the viewport. The fade continues to completion when scrolling stops. Prose stays in place with no blur or entry delay. Links inside prose keep their interaction cues throughout. [React Bits Fade Content](https://reactbits.dev/animations/fade-content)
+
+Use the two components from `src/components/shared/TypographyMotion.tsx` around the existing semantic elements. The Hero wordmark and description enter together on hydration. Their exit and the lower captions follow the film. At the About handoff, the heading and description start transparent and complete their entrance within the existing 0.20 timeline interval. On short screens the handoff text follows normal viewport motion. Reduced motion and JavaScript-free rendering show the complete text in its reading position.
+
 ## Layout
 
 - The container is centered with 16px horizontal padding; preserve readable line lengths and generous separation. Portfolio uses one/two/four columns at default/768px/1536px; packages use one/two/four at default/640px/1280px.
@@ -143,11 +151,11 @@ The base radius comes from `--radius`; About photographs use it directly. Pricin
 
 ### Buttons, links, and states
 
-Keep generated shadcn files in `src/components/ui/` unchanged. The project wrappers in `src/components/site-ui/` own brand variants and composition. The mobile menu uses the default shadcn Sheet panel, overlay, close control, and transitions. Global semantic tokens remain in `src/app/globals.css`. Use these extension points for future customization and verify them after upstream updates instead of patching generated components.
+Keep generated shadcn files in `src/components/ui/` unchanged. Shared project components live in `src/components/shared/`. `CustomButton` composes the shadcn Button and owns the styles for its two actions, `menu` and `retry`. The mobile menu uses the default shadcn Sheet panel, overlay, close control, and transitions. Global semantic tokens remain in `src/app/globals.css`. Use these extension points for future customization and verify them after upstream updates instead of patching generated components.
 
 - **No decorative icons or arrows inside text buttons or links.** A text label must carry the action. Necessary icon controls remain, including modal close, gallery previous/next/zoom, and map zoom/marker controls.
 - **No underlines in any link state.** Do not recreate one with a border, pseudo-element, or expanding line.
-- Gold buttons use background-colored text. Booking actions have a 46px minimum height and the frontmatter padding; Hero booking actions increase to 52px on desktop and 50px below 1024px, with fitting rules for narrow or short viewports. Project Button wrapper defaults are 44px high with 20px horizontal padding. Secondary buttons use a dark/transparent surface, visible neutral border, and ivory text. Text links use champagne and stronger weight; inline contact links also use a supporting surface so they remain distinguishable at rest.
+- Gold buttons use background-colored text. Booking actions have a 46px minimum height and the frontmatter padding; Hero booking actions increase to 52px on desktop and 50px below 1024px, with fitting rules for narrow or short viewports. The mobile menu button is 46px high with 22px horizontal padding. The retry button is 44px high with 20px horizontal padding. Secondary buttons use a dark/transparent surface, visible neutral border, and ivory text. Text links use champagne and stronger weight; inline contact links also use a supporting surface so they remain distinguishable at rest.
 - **Hover:** primary fill changes to `--primary-hover`; secondary boundaries/text brighten with restrained surface feedback. Pill Nav retains its circular gold fill and rolling labels. No decorative arrow movement.
 - **Active/pressed:** primary fill changes to `--primary-active`; secondary actions use a darker surface. Booking buttons may move down 1px. This movement is disabled under reduced motion.
 - **Current section:** Pill Nav keeps its filled state with dark text and `aria-current="location"`. Do not communicate current location with an underline.
@@ -164,7 +172,7 @@ Keep generated shadcn files in `src/components/ui/` unchanged. The project wrapp
 ### Hero and About
 
 - The first viewport identifies the studio, Chișinău, and the booking action. On desktop, place the two-line wordmark on the left so it overlaps the square artwork on the right. Below 1024px, place the full square above the single-line wordmark and actions.
-- One GSAP ScrollTrigger timeline pins the stage and advances the video playhead linearly as the ink becomes a koi. The copy fades, the artwork moves toward the vertical center on smaller screens, and the koi descends as About appears. Scrolling back reverses the sequence. The CSS track reserves `340svh` and the scrub is 0.45s. Text entrances start on first styled paint and run for 800ms with `cubic-bezier(0.16, 1, 0.3, 1)` and 0/80/160ms delays. Do not replace this architecture or introduce a global scroll smoother.
+- One GSAP ScrollTrigger timeline pins the stage and advances the video playhead linearly as the ink becomes a koi. The copy fades, the artwork moves toward the vertical center on smaller screens, and the koi descends as About appears. Scrolling back reverses the sequence. The CSS track reserves `340svh` and the scrub is 0.45s. The Typography Motion System controls the text entrances. The booking actions keep their 800ms CSS entrance and 160ms delay. Do not replace this architecture or introduce a global scroll smoother.
 - `public/videos/koi.mp4` is the supplied original, `koi-scroll.mp4` is its optimized copy, and `koi-poster.webp` is the copy's first frame. The video and poster blend their black matte into the near-black background. Keep the poster prioritized through `next/image` and visible during loading or a video error.
 - At reduced motion or viewport heights below 560px, the video is not downloaded and the long track/pin is disabled. Without JavaScript, the poster and normal content flow remain. GSAP scopes revert on cleanup.
 - The lower Hero caption is plain local-service text, not a scroll control.
@@ -173,7 +181,7 @@ Keep generated shadcn files in `src/components/ui/` unchanged. The project wrapp
 
 - **Gallery:** original tattoo photos remain unfiltered; PhotoSwipe is dynamically imported. Its backdrop, controls, focus, and error text use semantic tokens. Functional navigation arrows remain.
 - **Map:** Leaflet initializes near the viewport with standard OpenStreetMap tiles and the default Leaflet marker, shadow, popup, and controls. Keep attribution visible and linked. A map failure still offers Google Maps.
-- **Forms:** there is no live booking form. Shared field styling and Button variants cover semantic surfaces, placeholders, focus, invalid, disabled, and press states without adding a submission flow.
+- **Forms:** there is no live booking form. Shared field styles cover surfaces, placeholders, focus, and invalid states. Action buttons support keyboard focus, disabled, and pressed states.
 
 ## Do's and Don'ts
 

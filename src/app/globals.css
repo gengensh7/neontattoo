@@ -225,16 +225,8 @@ a:focus-visible {
 @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
   /* Run from the first styled paint, independent of React hydration. The
      visible default remains available if CSS animation or JavaScript fails. */
-  .hero-copy [data-hero-intro] {
-    animation: hero-enter 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .hero-description[data-hero-intro] {
-    animation-delay: 80ms;
-  }
-
-  .hero-actions[data-hero-intro] {
-    animation-delay: 160ms;
+  .hero-actions {
+    animation: hero-enter 800ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
   }
 
   .ink-story-track {
@@ -495,18 +487,6 @@ a:focus-visible {
 .site-header-pill-alternate {
   transform: translateY(150%);
 }
-.site-header-menu {
-  border-color: var(--input);
-  background: var(--glass-surface);
-  color: var(--foreground);
-  transition:
-    background 180ms ease,
-    border-color 180ms ease;
-}
-.site-header-menu:hover {
-  background: var(--surface-raised);
-  color: var(--primary-hover);
-}
 @media (max-width: 1023px) {
   .site-header[data-docked="true"] .site-header-bar {
     width: calc(100% - 32px);
@@ -530,8 +510,7 @@ a:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header-bar,
-  .site-header-glass,
-  .site-header-menu {
+  .site-header-glass {
     transition: none;
   }
 }

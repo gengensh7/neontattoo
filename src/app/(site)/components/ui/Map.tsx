@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { CustomLink } from "@/components/site-ui/CustomLink";
+import { CustomLink } from "@/components/shared/CustomLink";
 import { STUDIO_MAP_URL } from "@/lib/config";
 
 export default function NeonMap() {
@@ -41,10 +41,7 @@ export default function NeonMap() {
   }, []);
 
   return (
-    <div
-      className="relative isolate h-142.5 w-full"
-      aria-busy={status === "loading"}
-    >
+    <div className="relative isolate h-142.5 w-full" aria-busy={status === "loading"}>
       <div ref={container} inert={status === "error"} className="h-full w-full" />
       {status === "loading" && (
         <div

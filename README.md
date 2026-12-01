@@ -23,7 +23,7 @@ pnpm start
 
 `pnpm start` requires a completed production build. Plain `pnpm build` runs IndexNow after a successful build and can make network requests; use the dry-run environment variable for local verification. Next.js build/font loading may still require network access independently of IndexNow.
 
-The homepage is composed in `src/app/(site)/page.tsx`. Generated shadcn primitives are in `src/components/ui/` and must not be edited directly. Brand wrappers live in `src/components/site-ui/`. The mobile menu imports the default shadcn Sheet directly. Section-specific UI is in `src/app/(site)/components/`. Fonts are Roboto and Sedgwick Ave Display, loaded through `next/font/google`. There is no custom backend, database, authentication, or booking form.
+The homepage is composed in `src/app/(site)/page.tsx`. Generated shadcn primitives are in `src/components/ui/` and must not be edited directly. Shared project components live in `src/components/shared/`. The mobile menu imports the default shadcn Sheet directly. Section-specific UI is in `src/app/(site)/components/`. Fonts are Roboto and Sedgwick Ave Display, loaded through `next/font/google`. There is no custom backend, database, authentication, or booking form.
 
 ## Design-system maintenance
 

@@ -5,7 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 
-import { CustomLink } from "@/components/site-ui/CustomLink";
+import { CustomLink } from "@/components/shared/CustomLink";
+import { addHandoffText, FadeContent, ScrollFloat } from "@/components/shared/TypographyMotion";
 
 const VIDEO_FPS = 25;
 const LAST_FRAME = 249;
@@ -37,7 +38,7 @@ export const Hero = ({ children }: { children: ReactNode }) => {
         const media = story.querySelector<HTMLElement>(".ink-media");
         const copy = story.querySelector<HTMLElement>(".hero-copy");
         const furniture = story.querySelectorAll<HTMLElement>("[data-hero-furniture]");
-        const reveals = story.querySelectorAll<HTMLElement>("[data-about-reveal]");
+        const handoff = story.querySelector<HTMLElement>("[data-about-handoff]");
         const playhead = { frame: 0 };
         let seekFrame = 0;
         let disposed = false;
@@ -129,13 +130,9 @@ export const Hero = ({ children }: { children: ReactNode }) => {
             { y: () => stage.clientHeight * 0.54, duration: 0.42, ease: "power1.inOut" },
             0.58
           )
-          .fromTo(
-            reveals,
-            { autoAlpha: 0, y: 32 },
-            { autoAlpha: 1, y: 0, duration: 0.2, stagger: 0.08 },
-            "handoff"
-          )
           .to(media, { autoAlpha: 0, duration: 0.24 }, 0.64);
+
+        if (handoff) addHandoffText(scene, handoff);
 
         // Honor an anchor or a restored scroll position before the first seek.
         scene.scrollTrigger?.refresh();
@@ -169,7 +166,7 @@ export const Hero = ({ children }: { children: ReactNode }) => {
           .ink-story-stage { position: relative; }
           .about-scene { margin-top: 0; }
           .about-scene-intro { min-height: auto; padding: 80px 0 64px; }
-          .hero-copy [data-hero-intro] { animation: none; }
+          .hero-actions { animation: none; }
         `}</style>
       </noscript>
       <div className="ink-story-track relative">
@@ -206,22 +203,20 @@ export const Hero = ({ children }: { children: ReactNode }) => {
             </div>
 
             <div className="hero-copy absolute top-1/4 left-(--scene-gutter) z-1">
-              <h1 id="hero-title" className="hero-title" data-hero-intro>
-                <span>Neon</span> <span>Tattoo</span>
-                <span className="sr-only"> — тату-студия в Кишинёве</span>
-              </h1>
-              <p
-                className="hero-description text-text-secondary mt-4.5 max-w-90 lg:mt-8"
-                data-hero-intro
-              >
-                Тату-студия в Кишинёве.
-                <br />
-                Индивидуальные эскизы и обучение.
-              </p>
-              <div
-                className="hero-actions mt-6 flex flex-wrap items-center gap-4.5 lg:mt-7 lg:gap-6"
-                data-hero-intro
-              >
+              <ScrollFloat playback="intro">
+                <h1 id="hero-title" className="hero-title">
+                  <span data-float-text>Neon</span> <span data-float-text>Tattoo</span>
+                  <span className="sr-only"> — тату-студия в Кишинёве</span>
+                </h1>
+              </ScrollFloat>
+              <FadeContent playback="intro">
+                <p className="hero-description text-text-secondary mt-4.5 max-w-90 lg:mt-8">
+                  Тату-студия в Кишинёве.
+                  <br />
+                  Индивидуальные эскизы и обучение.
+                </p>
+              </FadeContent>
+              <div className="hero-actions mt-6 flex flex-wrap items-center gap-4.5 lg:mt-7 lg:gap-6">
                 <CustomLink
                   href="tel:+37379146506"
                   className="hero-booking min-h-13 px-6"
@@ -236,19 +231,23 @@ export const Hero = ({ children }: { children: ReactNode }) => {
               </div>
             </div>
 
-            <p
-              className="hero-scroll text-muted-foreground absolute bottom-9 left-(--scene-gutter) flex min-h-11 items-center text-xs/normal tracking-[0.02em]"
-              data-hero-furniture
-            >
-              Индивидуальные татуировки в Кишинёве
-            </p>
-            <p
-              className="text-muted-foreground absolute right-(--scene-gutter) bottom-12.5 hidden gap-3 text-xs/normal lg:flex"
-              data-hero-furniture
-            >
-              Татуировки <span aria-hidden="true">/</span> Пирсинг <span aria-hidden="true">/</span>{" "}
-              Перманент
-            </p>
+            <FadeContent playback="scene">
+              <p
+                className="hero-scroll text-muted-foreground absolute bottom-9 left-(--scene-gutter) flex min-h-11 items-center text-xs/normal tracking-[0.02em]"
+                data-hero-furniture
+              >
+                Индивидуальные татуировки в Кишинёве
+              </p>
+            </FadeContent>
+            <FadeContent playback="scene">
+              <p
+                className="text-muted-foreground absolute right-(--scene-gutter) bottom-12.5 hidden gap-3 text-xs/normal lg:flex"
+                data-hero-furniture
+              >
+                Татуировки <span aria-hidden="true">/</span> Пирсинг{" "}
+                <span aria-hidden="true">/</span> Перманент
+              </p>
+            </FadeContent>
           </section>
         </div>
       </div>

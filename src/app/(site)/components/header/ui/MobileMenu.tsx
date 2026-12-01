@@ -1,6 +1,6 @@
 "use client";
 
-import { CustomLink } from "@/components/site-ui/CustomLink";
+import { CustomLink } from "@/components/shared/CustomLink";
 import {
   Sheet,
   SheetClose,

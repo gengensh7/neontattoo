@@ -21,20 +21,8 @@ export function AboutIntro({ children }: { children: ReactNode }) {
         const ink = portraits.querySelector<HTMLElement>(".about-ink")!;
         const main = portraits.querySelector<HTMLElement>(".about-print-main")!;
         const detail = portraits.querySelector<HTMLElement>(".about-print-detail")!;
-        const heading = intro.querySelector("h2")!;
-        const lines = Array.from(heading.querySelectorAll<HTMLElement>(".about-title-line"));
-
         // Watch the frames themselves so the lower portrait enters at its own viewport position.
         const entrances = new Map<Element, gsap.core.Animation>();
-        const masks = lines.map(line => line.parentElement!);
-        gsap.set(masks, { overflow: "clip" });
-        entrances.set(
-          heading,
-          gsap
-            .timeline({ paused: true })
-            .from(lines, { yPercent: 110, duration: 0.85, stagger: 0.1, ease: "power3.out" }, 0)
-            .set(masks, { clearProps: "overflow" })
-        );
 
         for (const frame of [main, detail]) {
           entrances.set(
