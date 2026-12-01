@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export const Logo = () => {
   return (
-    <a className="w-fit" href="#top">
+    <a className="site-logo block w-fit rounded-full" href="#top">
       <Image
         src="/images/logo.webp"
         width={48}

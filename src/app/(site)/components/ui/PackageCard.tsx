@@ -1,5 +1,3 @@
-import { MessageCircle, PhoneCall } from "lucide-react";
-
 type PackageCardProps = {
   price: number;
   title: string;
@@ -8,21 +6,24 @@ type PackageCardProps = {
 
 export const PackageCard = ({ price, title, service }: PackageCardProps) => {
   return (
-    <div className="hover:border-primary flex flex-col rounded-lg border border-gray-200 transition-colors duration-300">
-      <div className="overflow-hidden rounded-t-lg bg-linear-to-r from-teal-50 to-blue-50 py-8 text-center">
-        <p className="text-4xl font-bold text-gray-800">от {price} лей</p>
+    <div className="bg-card text-card-foreground border-border hover:border-primary-strong focus-within:border-primary flex flex-col overflow-hidden rounded-xl border transition-colors duration-200">
+      <div className="bg-surface-raised py-8 text-center">
+        <p className="text-4xl font-bold tabular-nums">от {price} лей</p>
       </div>
 
       <div className="border-b px-6 py-4">
-        <h3 className="text-center text-xl font-semibold text-gray-800">{title}</h3>
+        <h3 className="text-center text-xl font-semibold">{title}</h3>
       </div>
 
       <div className="grow px-6 py-6">
-        <ul className="space-y-3">
+        <ul className="text-text-secondary space-y-3">
           {service.map((item, index) => (
-            <li key={index} className="flex items-center">
-              <div className="bg-primary mr-3 h-2 w-2 rounded-full"></div>
-              <h3>{item}</h3>
+            <li key={index} className="flex items-baseline gap-3">
+              <span
+                aria-hidden="true"
+                className="bg-primary-strong size-1.5 shrink-0 rounded-full"
+              />
+              <span>{item}</span>
             </li>
           ))}
         </ul>
@@ -31,19 +32,14 @@ export const PackageCard = ({ price, title, service }: PackageCardProps) => {
       <div className="space-y-3 px-6 pb-6">
         <a
           href="https://t.me/Trinkonfox"
-          className="border-primary text-primary-strong inline-flex w-full items-center justify-center gap-2 rounded-lg border bg-white px-4 py-3 font-medium"
+          className="booking-button booking-button--secondary w-full"
           target="_blank"
           rel="noreferrer noopener"
         >
-          <MessageCircle className="size-5" />
           Telegram
         </a>
 
-        <a
-          href="tel:+37379146506"
-          className="bg-primary-strong inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 font-medium text-white"
-        >
-          <PhoneCall className="size-5" />
+        <a href="tel:+37379146506" className="booking-button w-full">
           +37379146506
         </a>
       </div>

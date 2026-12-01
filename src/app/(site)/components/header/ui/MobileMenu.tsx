@@ -9,7 +9,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
+} from "@/components/site-ui/sheet";
 
 export default function MobileMenu({ children }: { children: React.ReactElement }) {
   return (
@@ -20,47 +20,65 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
           <SheetTitle>Neon Tattoo</SheetTitle>
           <SheetDescription className="flex flex-col">
             Профессиональная тату-студия в Кишинёве.
-            <span className="text-primary-strong mt-2 text-sm font-bold">
+            <span className="text-primary mt-2 text-sm font-bold">
               Работаем исключительно по предварительной записи
             </span>
           </SheetDescription>
         </SheetHeader>
 
-        <div className="overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-4 pl-4">
+            <div className="flex flex-col gap-2 px-4">
               <SheetClose asChild>
-                <a href="#about" className="hover:text-primary-strong transition">
+                <a
+                  href="#about"
+                  className="hover:text-primary-hover hover:bg-accent active:bg-secondary inline-flex min-h-11 items-center rounded-lg px-3 transition-colors motion-reduce:transition-none"
+                >
                   О нас
                 </a>
               </SheetClose>
 
               <SheetClose asChild>
-                <a href="#services" className="hover:text-primary-strong transition">
+                <a
+                  href="#services"
+                  className="hover:text-primary-hover hover:bg-accent active:bg-secondary inline-flex min-h-11 items-center rounded-lg px-3 transition-colors motion-reduce:transition-none"
+                >
                   Услуги
                 </a>
               </SheetClose>
 
               <SheetClose asChild>
-                <a href="#portfolio" className="hover:text-primary-strong transition">
+                <a
+                  href="#portfolio"
+                  className="hover:text-primary-hover hover:bg-accent active:bg-secondary inline-flex min-h-11 items-center rounded-lg px-3 transition-colors motion-reduce:transition-none"
+                >
                   Портфолио
                 </a>
               </SheetClose>
 
               <SheetClose asChild>
-                <a href="#packages" className="hover:text-primary-strong transition">
+                <a
+                  href="#packages"
+                  className="hover:text-primary-hover hover:bg-accent active:bg-secondary inline-flex min-h-11 items-center rounded-lg px-3 transition-colors motion-reduce:transition-none"
+                >
                   Пакеты
                 </a>
               </SheetClose>
 
               <SheetClose asChild>
-                <a href="#course" className="hover:text-primary-strong transition">
+                <a
+                  href="#course"
+                  className="hover:text-primary-hover hover:bg-accent active:bg-secondary inline-flex min-h-11 items-center rounded-lg px-3 transition-colors motion-reduce:transition-none"
+                >
                   Курсы тату
                 </a>
               </SheetClose>
 
               <SheetClose asChild>
-                <a href="#contacts" className="hover:text-primary-strong transition">
+                <a
+                  href="#contacts"
+                  className="hover:text-primary-hover hover:bg-accent active:bg-secondary inline-flex min-h-11 items-center rounded-lg px-3 transition-colors motion-reduce:transition-none"
+                >
                   Контакты
                 </a>
               </SheetClose>
@@ -70,7 +88,10 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
               <p className="text-sm font-bold uppercase">Связаться с нами</p>
               <p className="text-sm leading-relaxed">
                 <SheetClose asChild>
-                  <a href="tel:+37379146506" className="text-primary-strong hover:underline">
+                  <a
+                    href="tel:+37379146506"
+                    className="text-link bg-secondary inline-flex min-h-11 items-center px-2"
+                  >
                     +373 79 146 506
                   </a>
                 </SheetClose>
@@ -79,7 +100,7 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 pl-4">
+            <div className="flex flex-col gap-2 px-4">
               <div>
                 <p className="text-sm font-bold uppercase">Социальные сети</p>
                 <p className="mt-2 text-sm">
@@ -89,7 +110,7 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
                       href="https://instagram.com/trinko_tattoo"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-primary-strong hover:underline"
+                      className="text-link bg-secondary inline-flex min-h-11 items-center px-2"
                     >
                       @TrinkoTattoo
                     </a>
@@ -103,7 +124,7 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
         <SheetFooter className="mt-auto shrink-0 border-t pt-4">
           <div>
             <p className="text-sm font-bold uppercase">Часы работы</p>
-            <p className="text-primary-strong mt-2 text-sm font-bold">
+            <p className="text-primary mt-2 text-sm font-bold">
               Работаем исключительно по предварительной записи
             </p>
             <ul className="mt-2 space-y-1 text-sm">

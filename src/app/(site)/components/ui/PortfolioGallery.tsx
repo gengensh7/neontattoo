@@ -27,8 +27,8 @@ export default function PortfolioGallery({ galleryID, images, className }: Props
           data-pswp-width={image.width}
           data-pswp-height={image.height}
           target="_blank"
-          rel="noreferrer"
-          className="relative block min-h-162.5 overflow-hidden"
+          rel="noopener noreferrer"
+          className="portfolio-image relative block min-h-162.5 overflow-hidden"
         >
           <Image
             src={image.url}

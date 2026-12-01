@@ -1,9 +1,6 @@
 import "leaflet/dist/leaflet.css";
 
 import L from "leaflet";
-import icon from "leaflet/dist/images/marker-icon.png";
-import iconRetina from "leaflet/dist/images/marker-icon-2x.png";
-import shadow from "leaflet/dist/images/marker-shadow.png";
 
 import { STUDIO_MAP_URL } from "@/lib/config";
 
@@ -23,21 +20,22 @@ export function mountMap(element: HTMLDivElement, onLoad: (hasTiles: boolean) =>
     .addTo(map);
 
   L.marker(studioCoords, {
-    icon: L.icon({
-      ...L.Icon.Default.prototype.options,
-      iconUrl: icon.src,
-      iconRetinaUrl: iconRetina.src,
-      shadowUrl: shadow.src,
+    title: "Neon Tattoo",
+    icon: L.divIcon({
+      className: "studio-map__marker",
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
+      popupAnchor: [0, -16],
     }),
   })
     .addTo(map)
     .bindPopup(
       `<a href="${STUDIO_MAP_URL}" target="_blank" rel="noopener noreferrer"
-          style="text-align: center; display: block; text-decoration: none; color: inherit;">
+          class="studio-map__link">
         <strong>Neon Tattoo</strong><br/>
         <small>str. Tighina 65</small><br/>
         <small>Chișinău, MD-2001</small><br/>
-        <small style="color:#0077ff;">Open in Google Maps</small>
+        <small class="studio-map__action">Open in Google Maps</small>
       </a>`
     )
     .openPopup();

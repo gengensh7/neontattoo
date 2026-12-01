@@ -1,0 +1,171 @@
+---
+name: Neon Tattoo
+description: Black & Champagne Gold design system for the tattoo studio website
+colors:
+  background: "#080808"
+  secondary: "#141414"
+  surface-raised: "#211E1B"
+  primary: "#D4A76A"
+  primary-hover: "#F0D5A2"
+  primary-strong: "#9C713C"
+  foreground: "#F5F0E8"
+  muted-foreground: "#A39B91"
+  secondary-accent: "#650E18"
+  destructive: "#FF9B92"
+  warning: "#F3C969"
+  success: "#86C79C"
+typography:
+  body:
+    fontFamily: "Roboto"
+  display:
+    fontFamily: "Sedgwick Ave Display"
+    fontSize: "clamp(96px, 9.5vw, 136px)"
+    fontWeight: 400
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "Roboto"
+    fontWeight: 600
+  label:
+    fontFamily: "Roboto"
+    fontSize: "14px"
+    fontWeight: 700
+rounded:
+  base: "0.65rem"
+  capsule: "999px"
+  text-link: "4px"
+components:
+  booking-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.background}"
+    typography: "{typography.label}"
+    rounded: "{rounded.capsule}"
+    padding: "0 22px"
+  booking-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+---
+
+# Neon Tattoo design system
+
+## Overview
+
+**Creative North Star: "Black & Champagne Gold"**
+
+Black & Champagne Gold takes its material cues from the supplied film of gold, red, and black ink transforming into a koi. Visitors browse real studio work against quiet, dark surfaces; the film and photography provide the visual drama. Warm ivory text carries hierarchy, champagne identifies actions, and burgundy appears only as a restrained supporting surface. Avoid large gold fields, colored glows, gratuitous gradients, and additional decorative effects.
+
+The existing composition, Russian interface, studio photography, brand lettering, and cinematic Hero-to-About transition remain. The raster header logo is presented with a monochrome, warm CSS filter to remove its former green cast; the source image is preserved.
+
+**Key Characteristics:**
+
+- Near-black surfaces with warm, readable text.
+- Restrained champagne actions and burgundy supporting surfaces.
+- Real photography, ink-to-koi film, Liquid Glass, and reversible motion.
+
+## Colors
+
+`src/app/globals.css` is the source of truth. `@theme inline` maps semantic variables to Tailwind utilities, such as `bg-background`, `text-primary`, and `border-border`. The same dark palette applies at `:root` and `.dark`; there is no light-theme toggle. Do not add raw HEX/RGB/OKLCH colors or palette utilities in components.
+
+### Primary
+
+Champagne (`--primary`) marks actions, links, selection, and active navigation. Its brighter hover tone (`--primary-hover`) also supplies the focus ring. Dark gold (`--primary-strong`) is reserved for decorative markers and subtle highlighted borders, not small text. Pressed primary surfaces use `--primary-active`, an 80% primary mix with dark gold; dark action text uses the background alias `--primary-foreground`.
+
+### Secondary
+
+Burgundy (`--secondary-accent`) supports a small number of surfaces and never communicates an error. The course bonus panel uses `--accent-surface`, an 18% burgundy mix with the secondary surface.
+
+### Neutral
+
+| Token                               | Role and use                                                      |
+| ----------------------------------- | ----------------------------------------------------------------- |
+| `--background`                      | Page and cinematic stage                                          |
+| `--secondary`                       | Supporting sections, footer, fields, loading/fallback surfaces    |
+| `--surface-raised`                  | Raised surfaces, pricing headers, quiet hover fills               |
+| `--foreground`                      | Headings and primary reading text                                 |
+| `--text-secondary`                  | Supporting prose; 80% foreground mixed with background            |
+| `--muted-foreground`                | Captions and secondary information                                |
+| `--card`, `--card-foreground`       | Secondary / foreground aliases for pricing and course cards       |
+| `--popover`, `--popover-foreground` | Raised surface / foreground aliases for map popups and primitives |
+| `--muted`, `--accent`               | Secondary / raised-surface aliases for subdued/interactive areas  |
+| `--border`                          | Quiet boundaries; 18% foreground mixed with background            |
+| `--input`                           | Control boundaries; 45% foreground mixed with background          |
+| `--ring`                            | Primary hover alias for keyboard focus                            |
+| `--overlay`                         | Modal backdrop; background at 80% opacity                         |
+
+`--glass-surface`, `--glass-translucent`, `--glass-highlight`, and `--glass-edge` derive from the same neutral tokens. `--shadow-color` is black and is used only for offset depth, never a colored halo. Chart and sidebar tokens alias the current palette; they do not introduce a second theme. The static manifest needs literal platform colors; keep `theme_color` and `background_color` synchronized with `--background`.
+
+### Semantic status colors
+
+| Token                      | Meaning                                     |
+| -------------------------- | ------------------------------------------- |
+| `--destructive`            | Errors, invalid fields, destructive actions |
+| `--destructive-foreground` | Background alias on a destructive action    |
+| `--warning`                | Meaningful warnings                         |
+| `--success`                | Meaningful successful operations only       |
+
+Never replace status colors with gold or burgundy. Pair any status with a clear label; color alone does not communicate its meaning. The site has no booking form or success workflow; these tokens support future controls without inventing a new product flow.
+
+## Typography
+
+- Roboto from `next/font/google` carries the Russian interface. Sedgwick Ave Display carries the Hero wordmark. Preserve font loading and the established font variables.
+- The frontmatter display values describe the wide Hero. Below 1024px the wordmark uses `clamp(56px, 16.8vw, 88px)`, a 1.1 line height, and one line. Short viewports have separate fitting rules in the stylesheet.
+- Most section headings are uppercase, semibold, and grow from 2.25rem to 3.75rem at 768px. The About heading has its own fluid size: `clamp(42px, 5vw, 80px)` on desktop and `clamp(32px, 9.6vw, 64px)` below 1024px, with a 1.04 line height.
+- Supporting descriptions sit below headings. Hero prose uses 17px / 1.65 on desktop and 15px / 1.6 below 1024px. Booking labels use the frontmatter label role; desktop navigation uses 14px at weight 500.
+- Pricing numerals use tabular figures. Removed image flourishes do not need replacement ornament.
+
+## Layout
+
+- The container is centered with 16px horizontal padding; preserve readable line lengths and generous separation. Portfolio uses one/two/four columns at default/768px/1536px; packages use one/two/four at default/640px/1280px.
+- Sections commonly use 64px vertical spacing, increasing to 96px at 768px. Common section gaps are 40px; cards usually use 24px padding, with 16px on the small course card before 640px.
+- The Hero is `100svh`, with a wide desktop scene and a stacked scene below 1024px. Keep CTA labels readable at narrow and short viewport sizes.
+
+## Elevation & Depth
+
+Most surfaces use tonal layering and quiet boundaries. The supplied film and real photographs carry visual depth. The independent Liquid Glass header adds neutral highlights, a refractive bevel, blur, and a low black shadow; preserve that material rather than extending it to every card. Its outer shadow is `0 12px 32px` with the black shadow token at 22% opacity. The map marker uses a small offset shadow (`0 4px 12px`, black at 35%); the Hero wordmark uses a soft text shadow (`0 4px 32px`, black at 30%). Do not add colored halos.
+
+## Shapes
+
+The base radius comes from `--radius`; About photographs use it directly. Pricing cards, course cards, and the map use the larger radius derived by adding 4px. Primary actions and header controls are capsules; circular Pill Nav fills remain clipped within those capsules. Small text links have the frontmatter text-link radius so hover surfaces and focus remain tidy.
+
+## Components
+
+### Buttons, links, and states
+
+Keep generated shadcn files in `src/components/ui/` unchanged. The project wrappers in `src/components/site-ui/` own brand variants and composition; the `/* sheet-css */` block at the end of `src/app/globals.css` styles public Sheet slots and the close control. Global semantic tokens remain in `src/app/globals.css`. Use these extension points for future customization and verify them after upstream updates instead of patching generated components.
+
+- **No decorative icons or arrows inside text buttons or links.** A text label must carry the action. Necessary icon controls remain, including modal close, gallery previous/next/zoom, and map zoom/marker controls.
+- **No underlines in any link state.** Do not recreate one with a border, pseudo-element, or expanding line.
+- Gold buttons use background-colored text. Booking actions have a 46px minimum height and the frontmatter padding; Hero booking actions increase to 52px on desktop and 50px below 1024px, with fitting rules for narrow or short viewports. Project Button wrapper defaults are 44px high with 20px horizontal padding. Secondary buttons use a dark/transparent surface, visible neutral border, and ivory text. Text links use champagne and stronger weight; inline contact links also use a supporting surface so they remain distinguishable at rest.
+- **Hover:** primary fill changes to `--primary-hover`; secondary boundaries/text brighten with restrained surface feedback. Pill Nav retains its circular gold fill and rolling labels. No decorative arrow movement.
+- **Active/pressed:** primary fill changes to `--primary-active`; secondary actions use a darker surface. Booking buttons may move down 1px. This movement is disabled under reduced motion.
+- **Current section:** Pill Nav keeps its filled state with dark text and `aria-current="location"`. Do not communicate current location with an underline.
+- **Keyboard focus:** a 2px `--ring` outline with 4px offset is the default. Gallery and library controls use inset outlines where an outside outline would be clipped. Never remove a focus indicator without providing an equally visible replacement.
+- **Disabled:** shared buttons suppress interaction and lower opacity. **Invalid:** field boundaries use destructive. **Loading:** the map has a dark placeholder. **Error:** the map presents an accessible Google Maps fallback; the error page and PhotoSwipe errors retain semantic error colors.
+- Color/fill transitions are usually 180–200ms. Prefer explicit transitioned properties. Touch targets are generally at least 44px; reduced motion removes nonessential movement and transitions.
+- Selection, caret, native control color scheme, and scrollbars inherit the theme. Preserve text contrast of 4.5:1, or 3:1 for large text; do not use dark gold as body/link text.
+
+### Navigation
+
+- **Liquid Glass / Handoff Nav:** the fixed header begins full width, then docks into a capsule after 32px of scroll. Existing bevel displacement, blur, resizing, and neutral highlights remain. Below 1024px it uses the lazy Radix Sheet menu. Reduced transparency uses an opaque dark surface.
+- **Pill Nav:** GSAP owns a scoped, reversible circular fill and rolling text. Active location and keyboard focus share the filled state. Reduced motion uses an opacity-only treatment. Preserve observer/listener cleanup.
+
+### Hero and About
+
+- **Hero → About:** one GSAP ScrollTrigger timeline pins the stage, scrubs the supplied ink-to-koi video, fades the Hero copy, lowers the koi, and reveals About. The CSS track reserves `340svh`; scrub is 0.45s. CSS text entrances last 800ms with 0/80/160ms delays. Do not replace this architecture or introduce a global scroll smoother.
+- The video/poster group blends its black matte into the near-black background without changing the supplied media. The first-frame `next/image` remains prioritized and visible during loading or a video error.
+- At reduced motion or viewport heights below 560px, the video is not downloaded and the long track/pin is disabled. Without JavaScript, the poster and normal content flow remain. GSAP scopes revert on cleanup.
+- The lower Hero caption is plain local-service text, not a scroll control.
+
+### Gallery, map, and fields
+
+- **Gallery:** original tattoo photos remain unfiltered; PhotoSwipe is dynamically imported. Its backdrop, controls, focus, and error text use semantic tokens. Functional navigation arrows remain.
+- **Map:** Leaflet initializes near the viewport, retains its coordinates/provider/link, and uses neutral map tiles with a champagne marker and dark controls/popup. Keep attribution visible and linked. A map failure still offers Google Maps.
+- **Forms:** there is no live booking form. Shared field styling and Button variants cover semantic surfaces, placeholders, focus, invalid, disabled, and press states without adding a submission flow.
+
+## Do's and Don'ts
+
+- **Do** use the central semantic tokens, maintain visible focus, and preserve the Russian interface and English project documentation.
+- **Do** preserve Liquid Glass, the header handoff, Pill Nav, GSAP lifecycle cleanup, original photography, and media/fallback behavior.
+- **Do** keep studio facts, contact channels, starting prices, and course terms intact. The unresolved address disagreement remains documented in `PRODUCT.md`.
+- **Don't** add decorative icons/arrows to text buttons or links, or underlines in any state; functional control icons remain necessary.
+- **Don't** use dark gold for small text, green as brand decoration, or gold/burgundy in place of semantic status colors.
+- **Don't** add decorative effects, a global scroll smoother, testimonials, claims, booking confirmations, or a new submission flow during a visual refresh.

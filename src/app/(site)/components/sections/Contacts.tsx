@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import { STUDIO_MAP_URL } from "@/lib/config";
 
 import Map from "../ui/Map";
@@ -8,27 +6,17 @@ export const Contacts = () => {
   return (
     <section
       id="contacts"
-      className="flex min-h-[calc(100dvh-80px)] scroll-mt-20 flex-col gap-10 pb-10 sm:gap-15 sm:pb-20"
+      className="flex min-h-[calc(100dvh-80px)] scroll-mt-24 flex-col gap-10 pb-16 sm:gap-15 sm:pb-24"
     >
-      <div className="flex flex-col gap-10 border-t border-gray-100">
-        <div className="relative mx-auto h-13.75 w-full max-w-87.5">
-          <Image
-            src="/images/section-decoration.webp"
-            alt=""
-            fill
-            sizes="(max-width: 640px) 100vw, 350px"
-            className="object-contain"
-          />
-        </div>
-
-        <div className="flex flex-col items-center justify-center gap-6 text-center">
-          <h2 className="text-xs tracking-widest uppercase">Индивидуальные тату только у нас</h2>
-          <p className="text-4xl font-semibold uppercase md:text-6xl">Как нас найти</p>
+      <div className="border-border border-t pt-16 md:pt-24">
+        <div className="container flex flex-col items-center justify-center gap-6 text-center">
+          <h2 className="text-4xl font-semibold uppercase md:text-6xl">Как нас найти</h2>
+          <p className="text-muted-foreground">Индивидуальные тату только у нас</p>
         </div>
       </div>
 
       <div className="container grid grid-cols-1 items-center gap-10 md:grid-cols-2">
-        <div className="flex flex-col gap-4 xl:max-w-1/2">
+        <div className="flex max-w-xl flex-col gap-4">
           <div className="flex flex-col gap-2">
             <p>Индивидуальные тату только у нас </p>
             <p className="text-sm font-bold uppercase">Как нас найти</p>
@@ -44,7 +32,7 @@ export const Contacts = () => {
               href={STUDIO_MAP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-fit hover:underline"
+              className="text-link inline-flex min-h-11 w-fit items-center"
             >
               ул. Тигина 65 , Кишинёв (ниже Центрального автовокзала)
             </a>
@@ -58,7 +46,7 @@ export const Contacts = () => {
                 href="https://instagram.com/trinko_tattoo"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="text-primary-strong hover:underline"
+                className="text-link bg-secondary inline-flex min-h-11 items-center px-2"
               >
                 @TrinkoTattoo
               </a>
@@ -68,17 +56,20 @@ export const Contacts = () => {
           <div className="flex flex-col gap-2">
             <h3 className="text-sm font-bold uppercase">Связаться с нами</h3>
             <p>
-              <a href="tel:+37379146506" className="hover:underline">
+              <a
+                href="tel:+37379146506"
+                className="text-link bg-secondary inline-flex min-h-11 items-center px-2"
+              >
                 +373 79 146 506
               </a>
               <br />
-              <span className="text-gray-600">(Telegram / WhatsApp / Viber)</span>
+              <span className="text-muted-foreground">(Telegram / WhatsApp / Viber)</span>
             </p>
           </div>
 
           <div className="flex flex-col gap-2">
             <h3 className="text-sm font-bold uppercase">Часы работы</h3>
-            <p className="text-primary-strong font-bold">
+            <p className="text-primary font-bold">
               Работаем исключительно по предварительной записи
             </p>
             <ul className="list-none space-y-1 pl-0">

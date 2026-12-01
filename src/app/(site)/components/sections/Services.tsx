@@ -1,4 +1,3 @@
-import { MoveRight } from "lucide-react";
 import Image from "next/image";
 
 import { CustomNavLink } from "../ui/CustomNavLink";
@@ -19,10 +18,10 @@ export const Services = () => {
         />
       </div>
 
-      <div className="flex flex-col gap-10 bg-black px-4 py-15 text-white sm:px-8 sm:py-25">
-        <div className="border-primary border-4 p-6 text-center">
-          <p className="text-2xl font-bold uppercase lg:text-5xl">Галерея татуировок</p>
-        </div>
+      <div className="bg-secondary text-text-secondary flex flex-col gap-10 px-4 py-15 sm:px-8 sm:py-25">
+        <h2 className="text-foreground text-2xl font-bold uppercase lg:text-5xl">
+          Галерея татуировок
+        </h2>
         <p>
           Здесь представлены примеры татуировок, выполненных мастерами Neon Tattoo. Каждая работа
           создаётся индивидуально с учётом идеи, пожеланий и особенностей клиента, без использования
@@ -38,16 +37,9 @@ export const Services = () => {
           работы.
         </p>
         <CustomNavLink
-          className="bg-primary-strong group flex w-fit items-center justify-between gap-4 p-4 font-bold tracking-widest uppercase hover:text-white"
+          className="booking-button booking-button--secondary w-fit"
           to="portfolio"
           text="Перейти в галерею"
-          icon={
-            <MoveRight
-              className="transition-transform duration-300 group-hover:translate-x-1"
-              size={24}
-              strokeWidth={2}
-            />
-          }
         />
       </div>
 
@@ -60,10 +52,10 @@ export const Services = () => {
           alt="Тату ангела на теле от Neon Tattoo в Кишинёве"
         />
       </div>
-      <div className="flex flex-col gap-10 bg-black px-4 py-15 text-white sm:px-8 sm:py-25 xl:hidden">
-        <div className="border-primary border-4 p-6 text-center">
-          <p className="text-2xl font-bold uppercase lg:text-5xl">О татуировке и процессе</p>
-        </div>
+      <div className="bg-secondary text-text-secondary flex flex-col gap-10 px-4 py-15 sm:px-8 sm:py-25 xl:hidden">
+        <h2 className="text-foreground text-2xl font-bold uppercase lg:text-5xl">
+          О татуировке и процессе
+        </h2>
         <p>
           Татуировка, это результат совместной работы мастера и клиента. Важно учитывать не только
           идею, но и зону нанесения, форму тела, масштаб и долговечность изображения.
@@ -73,16 +65,9 @@ export const Services = () => {
           результат, который сохраняет внешний вид со временем и гармонично смотрится на коже.
         </p>
         <CustomNavLink
-          className="bg-primary-strong group flex w-fit items-center justify-between gap-4 p-4 font-bold tracking-widest uppercase hover:text-white"
+          className="booking-button booking-button--secondary w-fit"
           to="portfolio"
           text="Перейти в галерею"
-          icon={
-            <MoveRight
-              className="transition-transform duration-300 group-hover:translate-x-1"
-              size={24}
-              strokeWidth={2}
-            />
-          }
         />
       </div>
     </section>

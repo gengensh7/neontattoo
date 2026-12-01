@@ -41,14 +41,14 @@ export default function NeonMap() {
 
   return (
     <div
-      className="relative isolate h-142.5 w-full overflow-hidden rounded-xl"
+      className="studio-map border-border relative isolate h-142.5 w-full overflow-hidden rounded-xl border"
       aria-busy={status === "loading"}
     >
       <div ref={container} inert={status === "error"} className="h-full w-full" />
       {status === "loading" && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-1000 bg-gray-100 motion-safe:animate-pulse"
+          className="bg-secondary absolute inset-0 z-1000 motion-safe:animate-pulse"
         />
       )}
       {status === "error" && (
@@ -56,7 +56,7 @@ export default function NeonMap() {
           href={STUDIO_MAP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute inset-0 z-1000 grid place-items-center bg-gray-100 underline"
+          className="studio-map__fallback text-link absolute inset-0 z-1000 grid place-items-center p-6 text-center"
         >
           Карта недоступна. Открыть адрес в Google Maps
         </a>

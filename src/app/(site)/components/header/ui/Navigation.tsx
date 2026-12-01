@@ -2,7 +2,7 @@
 
 import { useActiveSection } from "@/lib/useActiveSection";
 
-import { CustomNavLink } from "../../ui/CustomNavLink";
+import { PillNavLink } from "./PillNavLink";
 
 const links = [
   { to: "about", text: "О нас" },
@@ -19,9 +19,9 @@ export const Navigation = () => {
   const active = useActiveSection(sectionIds, { headerPx: 96 });
 
   return (
-    <nav className="hidden items-center gap-6 md:flex lg:gap-15">
+    <nav aria-label="Основная навигация" className="site-header__nav hidden items-center lg:flex">
       {links.map(l => (
-        <CustomNavLink key={l.to} to={l.to} text={l.text} isActive={active === l.to} />
+        <PillNavLink key={l.to} to={l.to} text={l.text} isActive={active === l.to} />
       ))}
     </nav>
   );

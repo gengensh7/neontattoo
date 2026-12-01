@@ -1,25 +1,13 @@
-import Image from "next/image";
-
 import PortfolioGallery from "../ui/PortfolioGallery";
 import { portfolioImages } from "./mocks/mocks";
 
 export const Portfolio = () => {
   return (
-    <section id="portfolio" className="flex scroll-mt-20 flex-col gap-10 md:gap-15">
-      <div className="container flex flex-col gap-4">
-        <div className="relative mx-auto h-13.75 w-full max-w-87.5">
-          <Image
-            src="/images/section-decoration.webp"
-            alt=""
-            fill
-            sizes="(max-width: 640px) 100vw, 350px"
-            className="object-contain"
-          />
-        </div>
-
+    <section id="portfolio" className="flex scroll-mt-24 flex-col gap-10 pt-16 md:gap-15 md:pt-24">
+      <div className="container">
         <div className="flex flex-col items-center justify-center gap-6 text-center">
-          <p className="text-xs tracking-widest uppercase">Красивые эскизы тату</p>
-          <p className="text-4xl font-semibold uppercase md:text-6xl">Рабочая галерея</p>
+          <h2 className="text-4xl font-semibold uppercase md:text-6xl">Рабочая галерея</h2>
+          <p className="text-muted-foreground">Красивые эскизы тату</p>
         </div>
       </div>
       <PortfolioGallery

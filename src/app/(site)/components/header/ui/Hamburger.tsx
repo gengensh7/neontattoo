@@ -2,7 +2,7 @@
 
 import { lazy, Suspense, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/site-ui/button";
 
 const MobileMenu = lazy(() => import("./MobileMenu"));
 
@@ -12,11 +12,11 @@ export function Hamburger() {
     <Button
       type="button"
       variant="outline"
-      className="flex md:hidden"
+      className="site-header__menu flex lg:hidden"
       aria-haspopup="dialog"
       onClick={() => setRequested(true)}
     >
-      Записаться
+      Меню
     </Button>
   );
 
