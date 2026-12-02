@@ -521,3 +521,151 @@ a:focus-visible {
     backdrop-filter: none;
   }
 }
+
+/* Contacts. Leaflet loads its unlayered stylesheet when the map approaches the viewport. */
+.contacts-map .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) sepia(0.6) saturate(1.25) brightness(1.15) contrast(0.92);
+}
+.contacts-map.leaflet-container .leaflet-control-attribution {
+  @apply bg-secondary text-text-secondary;
+}
+.contacts-map.leaflet-container a:not([role="button"]) {
+  @apply text-primary no-underline transition-[color] duration-180 motion-reduce:transition-none;
+}
+.contacts-map.leaflet-container a:not([role="button"]):hover {
+  color: var(--primary-hover);
+}
+.contacts-map.leaflet-container a:not([role="button"]):active {
+  color: var(--primary-active);
+}
+.contacts-map.leaflet-container .leaflet-control-zoom {
+  border: 1px solid var(--input);
+}
+.contacts-map.leaflet-container .leaflet-bar a {
+  @apply border-border bg-surface-raised text-primary size-10 leading-10 pointer-coarse:size-11 pointer-coarse:leading-11;
+}
+.contacts-map.leaflet-container .leaflet-bar a:is(:hover, :focus-visible) {
+  @apply bg-secondary text-primary-hover;
+}
+.contacts-map.leaflet-container .leaflet-bar a.leaflet-disabled {
+  @apply bg-secondary text-muted-foreground;
+}
+.contacts-map.leaflet-container:focus-visible,
+.contacts-map.leaflet-container :is(a, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.contacts-popup .leaflet-popup-content {
+  margin: 0;
+}
+.contacts-popup .leaflet-popup-content-wrapper,
+.contacts-popup .leaflet-popup-tip {
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--shadow-color) 38%, transparent);
+}
+.contacts-popup .leaflet-popup-content-wrapper {
+  @apply border-primary/30 rounded-xl border p-0;
+}
+@supports (backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .contacts-popup .leaflet-popup-content-wrapper,
+    .contacts-popup .leaflet-popup-tip {
+      background: var(--glass-surface);
+      backdrop-filter: blur(10px);
+    }
+  }
+}
+
+/* Keep the ripple origin on Leaflet's geographic anchor. Only the drop and its reflections move. */
+.contacts-pin-waves {
+  background: radial-gradient(
+    ellipse,
+    var(--primary-hover) 3%,
+    var(--primary-strong) 8%,
+    transparent 54%
+  );
+}
+.contacts-pin-drop {
+  background:
+    radial-gradient(
+      circle at 53% 46%,
+      var(--surface-raised) 12%,
+      var(--primary-strong) 15%,
+      var(--primary-hover) 19%,
+      transparent 22%
+    ),
+    radial-gradient(ellipse at 65% 19%, var(--foreground) 3%, transparent 20%),
+    radial-gradient(
+      ellipse at 64% 30%,
+      var(--primary-hover) 12%,
+      var(--primary) 38%,
+      var(--primary-strong) 62%,
+      var(--surface-raised) 88%
+    );
+  box-shadow:
+    inset 0 -1px 2px var(--primary),
+    0 0 12px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contacts-map-stage[data-in-view],
+  .contacts-signature[data-in-view] {
+    --contacts-play-state: running;
+  }
+  .contacts-pin-waves i {
+    animation: contacts-ripple 4.8s linear infinite var(--contacts-play-state, paused);
+  }
+  .contacts-pin-waves i:nth-child(2) {
+    animation-delay: -1.6s;
+  }
+  .contacts-pin-waves i:nth-child(3) {
+    animation-delay: -3.2s;
+  }
+  .contacts-pin-drop {
+    animation: contacts-float 3.2s ease-in-out infinite alternate var(--contacts-play-state, paused);
+  }
+  .contacts-metal-flow {
+    animation: contacts-reflection 9s ease-in-out infinite alternate
+      var(--contacts-play-state, paused);
+  }
+}
+@keyframes contacts-ripple {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes contacts-float {
+  to {
+    translate: 0 -4px;
+  }
+}
+@keyframes contacts-reflection {
+  from {
+    transform: translate(-58px, -20px) rotate(-3deg);
+  }
+  to {
+    transform: translate(70px, 26px) rotate(4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contacts-map :is(.leaflet-zoom-animated, .leaflet-tile, .leaflet-popup) {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .contacts-signature use {
+    fill: CanvasText;
+    stroke: none;
+  }
+  .contacts-signature g[clip-path] {
+    display: none;
+  }
+}

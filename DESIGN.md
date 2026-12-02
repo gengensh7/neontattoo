@@ -186,7 +186,7 @@ The four cards pair real studio photographs with starting prices, service lists 
 ### Gallery, map, and fields
 
 - **Gallery.** The introduction and portfolio share ten unfiltered studio photographs and one on-demand PhotoSwipe collection. Each print rotates continuously within Tailwind's `perspective-midrange` and faces the visitor at its greatest depth halfway through the turn. Adjacent prints have a positive gap. A single ScrollTrigger drives the sequence in both directions. Compact viewports use shallower turns and depth. Keyboard focus flattens the selected print. The original motion reference is [Codrops Variation 2](https://github.com/codrops/RotatingOnScrollAnimations/blob/main/js/index2.js).
-- **Map:** Leaflet initializes near the viewport with standard OpenStreetMap tiles and the default Leaflet marker, shadow, popup, and controls. Keep attribution visible and linked. A map failure still offers Google Maps.
+- **Map:** Leaflet initializes near the viewport with standard OpenStreetMap tiles, a custom studio pin, and an always-open studio popup. Below the medium breakpoint, the map is taller to fit the popup, zoom controls, and linked attribution. A map failure still offers Google Maps.
 - **Forms:** there is no live booking form. Shared field styles cover surfaces, placeholders, focus, and invalid states. Action buttons support keyboard focus, disabled, and pressed states.
 
 ## Do's and Don'ts

@@ -8,7 +8,7 @@ export const Packages = () => (
   <section
     id="packages"
     aria-labelledby="packages-title"
-    className="relative isolate container flex scroll-mt-24 flex-col gap-7 overflow-y-clip py-16 md:gap-10 md:py-24"
+    className="relative isolate container flex scroll-mt-24 flex-col gap-7 overflow-y-clip pt-16 pb-10 md:gap-10 md:pt-24 md:pb-14"
   >
     <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
       <ScrollFloat>
@@ -23,7 +23,7 @@ export const Packages = () => (
         <p className="text-muted-foreground text-sm md:text-base">тату услуги в Кишиневе</p>
       </FadeContent>
     </div>
-    <ServiceStack>
+    <ServiceStack titles={packages.map(item => item.title)}>
       {packages.map(item => (
         <PackageCard key={item.title} {...item} />
       ))}

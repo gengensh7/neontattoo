@@ -15,9 +15,9 @@ export const PackageCard = ({ price, title, service, photo }: PackageCardProps) 
     <div className="service-surface group/card text-card-foreground from-surface-raised via-card to-secondary border-primary/30 focus-within:border-ring shadow-background/80 relative flex flex-col rounded-xl border bg-linear-135 shadow-2xl transform-3d md:flex-row">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl"
+        className="service-reflection pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-xl opacity-0"
       >
-        <div className="service-light from-primary/15 absolute -top-1/2 left-1/4 size-full bg-radial to-transparent to-65%" />
+        <div className="service-foil via-primary-hover/25 absolute -inset-1/2 bg-linear-115 from-transparent from-35% via-50% to-transparent to-55%" />
       </div>
       <div className="relative flex h-44 items-start px-5 py-4 transform-3d sm:h-52 sm:px-7 md:h-auto md:w-1/2 md:p-8 lg:p-10">
         <div className="bg-surface-raised absolute inset-0 overflow-hidden rounded-t-xl md:rounded-tr-none md:rounded-bl-xl">
@@ -34,7 +34,7 @@ export const PackageCard = ({ price, title, service, photo }: PackageCardProps) 
             className="from-background/90 via-background/30 absolute inset-0 bg-linear-to-b to-transparent"
           />
         </div>
-        <ScrollFloat>
+        <ScrollFloat playback="scene">
           <h3 className="text-foreground relative text-3xl leading-none font-medium tracking-tight text-balance transition-transform duration-200 md:text-4xl lg:text-6xl motion-safe:md:pointer-fine:group-hover/card:translate-z-2">
             {title}
           </h3>
@@ -42,7 +42,7 @@ export const PackageCard = ({ price, title, service, photo }: PackageCardProps) 
       </div>
 
       <div className="relative flex flex-col justify-center gap-4 p-5 transform-3d sm:px-7 md:w-1/2 md:gap-5 md:p-8 lg:gap-6 lg:p-12">
-        <FadeContent>
+        <FadeContent playback="scene">
           <p className="text-primary flex items-baseline gap-2 whitespace-nowrap transition-transform duration-200 md:gap-3 motion-safe:md:pointer-fine:group-hover/card:translate-z-3">
             <span className="text-base md:text-lg">от</span>{" "}
             <span className="text-5xl leading-none font-light tracking-tight tabular-nums md:text-6xl lg:text-7xl">
@@ -53,7 +53,7 @@ export const PackageCard = ({ price, title, service, photo }: PackageCardProps) 
         </FadeContent>
         <ul className="text-text-secondary border-primary/20 marker:text-primary-strong flex list-disc flex-col gap-1 border-t pt-4 pl-4 text-base/snug md:gap-1.5 md:pt-5 md:leading-6">
           {service.map(item => (
-            <FadeContent key={item}>
+            <FadeContent key={item} playback="scene">
               <li>{item}</li>
             </FadeContent>
           ))}
