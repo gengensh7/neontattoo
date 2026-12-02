@@ -157,6 +157,8 @@ The base radius comes from `--radius`; About photographs use it directly. Pricin
 
 ## Components
 
+Keep each visual effect with its widget. The header owns its glass filter, displacement map and docking behavior. The Hero owns video seeking and the About handoff. Courses owns the photograph reveal, program progress and ink motion. Share the typography entrance only where headings and reading text use the same treatment. See the ownership rules in [AGENTS.md](AGENTS.md#architecture-and-structure).
+
 ### Buttons, links, and states
 
 Keep generated shadcn files in `src/components/ui/` unchanged. Shared project components live in `src/components/shared/`. `CustomButton` composes the shadcn Button and owns the styles for its two actions, `menu` and `retry`. The mobile menu uses the default shadcn Sheet panel, overlay, close control, and transitions. Global semantic tokens remain in `src/app/globals.css`. Use these extension points for future customization and verify them after upstream updates instead of patching generated components.

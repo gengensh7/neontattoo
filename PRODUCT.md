@@ -12,7 +12,7 @@ A Russian-language tattoo studio website in Chișinău introduces the studio's w
 
 - The homepage includes the cinematic ink-to-koi Hero, studio advantages, a ten-photo scroll gallery with process information and full-size viewing, service cards, training course, contacts, and map. Navigation links to sections. The mobile Sheet provides the same destinations.
 - The fixed header retains Liquid Glass, its full-width-to-capsule handoff, and Pill Nav. GSAP ScrollTrigger connects Hero and About. Reduced-motion, video-poster, no-JavaScript, and map fallbacks remain available.
-- Starting service prices: small tattoo 300 MDL, large tattoo 1200 MDL, permanent makeup 900 MDL, piercing 150 MDL. The page describes individual project pricing. Source: `sections/mocks/mocks.ts`.
+- Starting service prices: small tattoo 300 MDL, large tattoo 1200 MDL, permanent makeup 900 MDL, piercing 150 MDL. The page describes individual project pricing. The published prices come from `src/entities/studio-catalog/servicePackages.ts`.
 - Appointments require prior contact. Visitors can call, open Telegram from service cards, or visit Instagram. WhatsApp and Viber are listed beside the phone number. There is no embedded booking form, calendar, payment, or appointment confirmation.
 - The confirmed studio address is 65 Tighina Street, Chișinău. Contacts, map and studio structured data share the same location. The page includes opening hours, a Google Maps link and an interactive Leaflet/OpenStreetMap map.
 - The Hero's former scroll link is ordinary visible text describing individual tattoos in Chișinău. It provides studio/location context and is not a control.

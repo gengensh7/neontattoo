@@ -1,5 +1,5 @@
-import { Footer } from "./components/footer/Footer";
-import { Header } from "./components/header/Header";
+import { Footer } from "@/widgets/footer";
+import { Header } from "@/widgets/header";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -23,7 +23,7 @@ pnpm start
 
 `pnpm start` requires a completed production build. Plain `pnpm build` runs IndexNow after a successful build and can make network requests; use the dry-run environment variable for local verification. Next.js build/font loading may still require network access independently of IndexNow.
 
-The homepage is composed in `src/app/(site)/page.tsx`. Generated shadcn primitives are in `src/components/ui/` and must not be edited directly. Shared project components live in `src/components/shared/`. The mobile menu imports the default shadcn Sheet directly. Section-specific UI is in `src/app/(site)/components/`. Roboto, Caveat and Sedgwick Ave Display load through `next/font/google`. There is no custom backend, database, authentication, or booking form.
+The homepage composes sections from `src/widgets/` in `src/app/(site)/page.tsx`. Each widget owns its UI and behavior. The studio catalog in `src/entities/studio-catalog/` supplies photographs and offers to the page and SEO. Generated shadcn primitives are in `src/components/ui/` and must not be edited directly. Shared project components live in `src/components/shared/`. The mobile menu imports the default shadcn Sheet directly. Roboto, Caveat and Sedgwick Ave Display load through `next/font/google`. There is no custom backend, database, authentication, or booking form.
 
 ## Design-system maintenance
 
@@ -62,11 +62,11 @@ Localhost, IP addresses, test domains, and common preview domains are blocked. V
 
 ## Cinematic Hero and navigation
 
-`Hero.tsx` connects its video and the start of `About.tsx` through one GSAP timeline: an opening frame, copy entrance, reversible scroll-driven seeking, and a downward koi handoff revealing the studio advantages. The lower caption describes the local tattoo service and is plain text. Header/Liquid Glass remain independent; there is no global scroll smoother. About remains a Server Component passed through `children`.
+`src/widgets/hero/model/useHeroScene.ts` connects the Hero video to the start of About through one GSAP timeline. It coordinates the opening frame, copy entrance, reversible scroll-driven seeking, and a downward koi handoff revealing the studio advantages. The lower caption describes the local tattoo service and is plain text. Header/Liquid Glass remain independent; there is no global scroll smoother. About remains a Server Component passed through `children`.
 
 The header begins full width and docks into a glass capsule after 32px of scroll. It retains its refractive bevel, blur fallback, and reduced-transparency surface. Desktop Pill Nav keeps its reversible circular fill/rolling labels, current-section state, and keyboard-focus behavior. Mobile navigation uses a lazily imported Radix Sheet.
 
-Hero copy enters through CSS from the first styled paint: 800ms, the existing header easing curve, and 0/80/160ms delays. Hydration does not reset already-visible copy to transparent. A server-rendered `pinSpacer` keeps the scene subtree stable during pin/refresh and prevents entrance animations from restarting when elements move.
+The Hero wordmark and description use the shared typography entrance on hydration. The booking actions use an 800ms CSS entrance with a 160ms delay from the first styled paint. A server-rendered `pinSpacer` keeps the scene subtree stable during pin/refresh and prevents entrance animations from restarting when elements move.
 
 The repository ships `koi-scroll.mp4`, the 1080 × 1080 H.264 copy of the supplied film at 25fps, without B-frames or audio, with a keyframe every four frames (160ms) and faststart. `koi-poster.webp` is its first frame. It loads with priority through `next/image` and stays beneath the video during loading/errors. One square asset serves all screen sizes with `object-fit: contain`; its black matte blends into the dark stage.
 

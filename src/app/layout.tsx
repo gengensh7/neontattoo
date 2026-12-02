@@ -1,14 +1,18 @@
 import "./globals.css";
 
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Caveat, Roboto, Sedgwick_Ave_Display } from "next/font/google";
 import Script from "next/script";
 
-import { baseMetadata } from "@/lib/seo/seo-seed";
+import { DOMAIN_URL } from "@/lib/config";
 
 import manifest from "./manifest.json";
 
-export const metadata = baseMetadata;
+export const metadata: Metadata = {
+  metadataBase: new URL(DOMAIN_URL),
+  applicationName: "Neon Tattoo",
+  title: "Neon Tattoo",
+};
 
 export const viewport: Viewport = { themeColor: manifest.theme_color, colorScheme: "dark" };
 

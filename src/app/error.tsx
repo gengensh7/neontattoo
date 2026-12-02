@@ -2,6 +2,7 @@
 
 import { CustomButton } from "@/components/shared/CustomButton";
 import { CustomLink } from "@/components/shared/CustomLink";
+import { STUDIO_TELEGRAM_URL } from "@/lib/config";
 
 export default function Error({ reset }: { reset: () => void }) {
   return (
@@ -19,7 +20,7 @@ export default function Error({ reset }: { reset: () => void }) {
         <CustomLink href="/" text="На главную" variant="secondary" reloadDocument />
       </div>
       <CustomLink
-        href="https://t.me/Trinkonfox"
+        href={STUDIO_TELEGRAM_URL}
         text="Написать в Telegram"
         variant="text"
         className="mt-3 inline-flex min-h-11 items-center text-sm"
