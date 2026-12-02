@@ -5,9 +5,9 @@
 ## Разделы сайта
 
 - [О студии](https://neontattoo.xyz/#about)
-- [Услуги](https://neontattoo.xyz/#services)
+- [Галерея татуировок](https://neontattoo.xyz/#services)
 - [Галерея работ](https://neontattoo.xyz/#portfolio)
-- [Пакеты и цены](https://neontattoo.xyz/#packages)
+- [Услуги и цены](https://neontattoo.xyz/#packages)
 - [Курсы татуировки](https://neontattoo.xyz/#course)
 - [Контакты и часы работы](https://neontattoo.xyz/#contacts)
 

@@ -3,37 +3,27 @@
 import { CustomButton } from "@/components/shared/CustomButton";
 import { CustomLink } from "@/components/shared/CustomLink";
 
-export default function Error({ error, reset }: { error: Error; reset: () => void }) {
+export default function Error({ reset }: { reset: () => void }) {
   return (
-    <div className="bg-background text-foreground flex min-h-screen items-center justify-center p-8">
-      <div className="max-w-md space-y-8 text-center">
-        <div>
-          <h1 className="text-destructive mb-4 text-5xl font-bold">Ошибка!</h1>
-          <p className="text-text-secondary mb-6">Что-то пошло не так во время загрузки страницы</p>
-          {error.message && (
-            <div className="bg-secondary mb-6 rounded-lg p-4 text-left">
-              <p className="text-destructive font-mono text-sm wrap-break-word">{error.message}</p>
-            </div>
-          )}
-        </div>
-        <div className="flex flex-col gap-4">
-          <CustomButton variant="retry" onClick={reset}>
-            Попробовать ещё раз
-          </CustomButton>
-          <CustomLink href="/" className="w-full" text="На главную" variant="secondary" />
-          <div className="border-border border-t pt-6">
-            <p className="text-muted-foreground text-sm">
-              Проблема остаётся?
-              <CustomLink
-                href="https://t.me/d0nt_sell"
-                className="bg-secondary ml-2 inline-flex min-h-11 items-center px-2"
-                text="Напишите нам"
-                variant="text"
-              />
-            </p>
-          </div>
-        </div>
+    <main className="container flex min-h-svh flex-col items-start justify-center py-12">
+      <h1 className="font-headline text-display-compact leading-display-compact tracking-display text-destructive lg:text-display lg:leading-display font-bold text-balance">
+        Не удалось загрузить страницу
+      </h1>
+      <p role="alert" className="text-text-secondary mt-5 text-base/relaxed sm:text-lg/relaxed">
+        Попробуйте открыть страницу ещё раз или свяжитесь со студией.
+      </p>
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <CustomButton variant="retry" className="w-auto" onClick={reset}>
+          Попробовать ещё раз
+        </CustomButton>
+        <CustomLink href="/" text="На главную" variant="secondary" reloadDocument />
       </div>
-    </div>
+      <CustomLink
+        href="https://t.me/Trinkonfox"
+        text="Написать в Telegram"
+        variant="text"
+        className="mt-3 inline-flex min-h-11 items-center text-sm"
+      />
+    </main>
   );
 }

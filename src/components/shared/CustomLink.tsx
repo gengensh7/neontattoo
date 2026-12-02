@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 type CustomLinkProps = Omit<ComponentProps<"a">, "children" | "href"> & {
   href: string;
   text: string;
+  reloadDocument?: boolean;
   variant?: "primary" | "secondary" | "text";
 };
 
@@ -13,10 +14,11 @@ export function CustomLink({
   href,
   text,
   variant = "primary",
+  reloadDocument = false,
   className,
   ...props
 }: CustomLinkProps) {
-  const Anchor = href.startsWith("/") && !href.startsWith("//") ? Link : "a";
+  const Anchor = !reloadDocument && href.startsWith("/") && !href.startsWith("//") ? Link : "a";
 
   return (
     <Anchor

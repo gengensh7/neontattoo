@@ -5,9 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { ContactLink } from "@/components/shared/ContactLink";
 import { FadeContent } from "@/components/shared/TypographyMotion";
-import { STUDIO_MAP_URL } from "@/lib/config";
-
-const studioCoords: [number, number] = [47.0200287, 28.8473541];
+import { STUDIO_COORDINATES, STUDIO_MAP_URL, STUDIO_STREET } from "@/lib/config";
 
 export default function NeonMap() {
   const container = useRef<HTMLDivElement>(null);
@@ -31,7 +29,7 @@ export default function NeonMap() {
           if (disposed) return;
           removeMap = mountMap(
             element,
-            studioCoords,
+            STUDIO_COORDINATES,
             content.cloneNode(true) as HTMLElement,
             hasTiles => {
               if (!disposed) setStatus(hasTiles ? "ready" : "error");
@@ -56,19 +54,17 @@ export default function NeonMap() {
     <figure className="min-w-0 md:flex-1">
       <div className="contacts-map-stage perspective-distant">
         <div className="contacts-map-plate border-primary-strong/50 bg-surface-raised shadow-background/60 relative isolate overflow-hidden rounded-xl border p-1 shadow-xl">
-          <div
-            className="bg-secondary relative h-112 overflow-hidden rounded-lg md:h-108 xl:h-116"
-            aria-busy={status === "loading"}
-          >
+          <div className="bg-secondary relative h-112 overflow-hidden rounded-lg md:h-108 xl:h-116">
             <div
               ref={container}
               role="region"
-              aria-label="Карта студии Neon Tattoo на улице Тигина, 65"
+              aria-label={`Карта студии Neon Tattoo, ${STUDIO_STREET}`}
+              aria-busy={status === "loading"}
               inert={status !== "ready"}
               className="contacts-map bg-secondary! text-foreground! h-full w-full [font-family:inherit]!"
             />
             {status !== "ready" && (
-              <div
+              <p
                 className="bg-secondary text-text-secondary absolute inset-0 z-1000 grid place-items-center p-6 text-center text-sm"
                 role="status"
               >
@@ -76,26 +72,12 @@ export default function NeonMap() {
                   ? "Не удалось загрузить карту"
                   : status === "loading"
                     ? "Загружаем карту…"
-                    : "Кишинёв, ул. Тигина, 65"}
-              </div>
+                    : `Кишинёв, ${STUDIO_STREET}`}
+              </p>
             )}
           </div>
         </div>
       </div>
-      <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-4 sm:mt-3">
-        <FadeContent>
-          <span className="text-muted-foreground font-mono text-xs tracking-wide tabular-nums">
-            {studioCoords[0].toFixed(5)}° N · {studioCoords[1].toFixed(5)}° E
-          </span>
-        </FadeContent>
-        <ContactLink
-          href={STUDIO_MAP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          text="Открыть в Google Maps"
-          className="inline-flex min-h-11 items-center text-sm"
-        />
-      </figcaption>
       <div hidden>
         <div
           ref={popup}
@@ -117,7 +99,7 @@ export default function NeonMap() {
             Индивидуальные эскизы и обучение.
           </span>
           <address className="border-primary/25 text-foreground mt-3 w-full border-t pt-2 text-sm/5 not-italic">
-            ул. Тигина, 65
+            {STUDIO_STREET}
             <br />
             Кишинёв, MD-2001
           </address>
@@ -130,6 +112,20 @@ export default function NeonMap() {
           />
         </div>
       </div>
+      <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-4 sm:mt-3">
+        <FadeContent>
+          <span className="text-muted-foreground font-mono text-xs tracking-wide tabular-nums">
+            {STUDIO_COORDINATES[0].toFixed(5)}° N · {STUDIO_COORDINATES[1].toFixed(5)}° E
+          </span>
+        </FadeContent>
+        <ContactLink
+          href={STUDIO_MAP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          text="Открыть в Google Maps"
+          className="inline-flex min-h-11 items-center text-sm"
+        />
+      </figcaption>
     </figure>
   );
 }

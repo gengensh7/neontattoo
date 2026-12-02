@@ -1,13 +1,16 @@
 import "./globals.css";
 
-import type { Metadata } from "next";
+import type { Viewport } from "next";
 import { Caveat, Roboto, Sedgwick_Ave_Display } from "next/font/google";
 import Script from "next/script";
 
-import { NeonTattooJsonLd } from "../lib/seo/jsonld";
-import { homePageSeo } from "./(site)/seo/home";
+import { baseMetadata } from "@/lib/seo/seo-seed";
 
-export const metadata: Metadata = homePageSeo;
+import manifest from "./manifest.json";
+
+export const metadata = baseMetadata;
+
+export const viewport: Viewport = { themeColor: manifest.theme_color, colorScheme: "dark" };
 
 const sedwick = Sedgwick_Ave_Display({
   subsets: ["latin"],
@@ -32,14 +35,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body
         className={`${roboto.variable} ${sedwick.variable} ${heading.variable} ${roboto.className} antialiased`}
       >
-        <script
-          id="jsonld-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(NeonTattooJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-
         {children}
 
         <Script

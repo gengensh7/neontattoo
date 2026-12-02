@@ -4,22 +4,22 @@ import { FadeContent, ScrollFloat } from "@/components/shared/TypographyMotion";
 import { GalleryPrint } from "../ui/GalleryPrint";
 import { portfolioImages } from "./mocks/mocks";
 
-const works = [
-  ...portfolioImages,
-  {
-    url: "/images/services-neon-tattoo-studio-2.webp",
-    width: 961,
-    height: 1280,
-    alt: "Тату ангела на теле от Neon Tattoo в Кишинёве",
-  },
-];
+const works = portfolioImages.slice(1);
 
 export const Portfolio = () => (
-  <div id="portfolio" className="relative mt-16 scroll-mt-24 md:mt-24">
+  <section
+    id="portfolio"
+    aria-labelledby="portfolio-title"
+    tabIndex={-1}
+    className="relative mt-16 scroll-mt-24 md:mt-24"
+  >
     <div className="motion-safe:md:absolute motion-safe:md:top-0 motion-safe:md:left-0 motion-safe:md:h-1/3 motion-safe:md:w-2/5">
       <div className="motion-safe:md:sticky motion-safe:md:top-32">
         <ScrollFloat>
-          <h2 className="text-foreground font-headline text-display-compact leading-display-compact tracking-display text-shadow-display lg:text-display lg:leading-display wide-low:text-display-low wide-short:text-display-short wide-short:leading-display-short m-0 font-bold text-balance">
+          <h2
+            id="portfolio-title"
+            className="text-foreground font-headline text-display-compact leading-display-compact tracking-display text-shadow-display lg:text-display lg:leading-display wide-low:text-display-low wide-short:text-display-short wide-short:leading-display-short m-0 font-bold text-balance"
+          >
             Рабочая галерея
           </h2>
         </ScrollFloat>
@@ -35,10 +35,16 @@ export const Portfolio = () => (
       ))}
     </div>
 
-    <div className="mt-12 md:mt-6 motion-safe:lg:absolute motion-safe:lg:right-0 motion-safe:lg:bottom-0 motion-safe:lg:mt-0 motion-safe:lg:h-1/3 motion-safe:lg:w-5/12">
+    <section
+      aria-labelledby="process-title"
+      className="mt-12 md:mt-6 motion-safe:lg:absolute motion-safe:lg:right-0 motion-safe:lg:bottom-0 motion-safe:lg:mt-0 motion-safe:lg:h-1/3 motion-safe:lg:w-5/12"
+    >
       <div className="motion-safe:lg:sticky motion-safe:lg:top-28">
         <ScrollFloat>
-          <h2 className="text-foreground font-headline text-display-compact leading-display-compact tracking-display text-shadow-display lg:text-display lg:leading-display wide-low:text-display-low wide-short:text-display-short wide-short:leading-display-short m-0 font-bold text-balance">
+          <h2
+            id="process-title"
+            className="text-foreground font-headline text-display-compact leading-display-compact tracking-display text-shadow-display lg:text-display lg:leading-display wide-low:text-display-low wide-short:text-display-short wide-short:leading-display-short m-0 font-bold text-balance"
+          >
             О татуировке и процессе
           </h2>
         </ScrollFloat>
@@ -64,6 +70,6 @@ export const Portfolio = () => (
           />
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+  </section>
 );

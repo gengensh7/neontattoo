@@ -1,27 +1,33 @@
-import { DOMAIN_URL } from "@/lib/config";
+import {
+  coursePrograms,
+  packages,
+  portfolioImages,
+} from "@/app/(site)/components/sections/mocks/mocks";
+import { DOMAIN_URL, STUDIO_COORDINATES, STUDIO_MAP_URL, STUDIO_STREET } from "@/lib/config";
 
 export const NeonTattooJsonLd = {
   "@context": "https://schema.org",
   "@type": "TattooParlor",
   "@id": `${DOMAIN_URL}/#neon-tattoo`,
-  url: DOMAIN_URL,
+  url: `${DOMAIN_URL}/`,
   name: "Neon Tattoo",
   description:
     "Neon Tattoo профессиональная тату-студия в Кишинёве. Индивидуальные эскизы, татуировки, пирсинг и перманентный макияж. Работаем по предварительной записи.",
-  image: [`${DOMAIN_URL}/logo.svg`],
+  image: `${DOMAIN_URL}${portfolioImages[0].url}`,
+  logo: `${DOMAIN_URL}/images/logo.webp`,
   telephone: "+37379146506",
-  priceRange: "MDL",
+  hasMap: STUDIO_MAP_URL,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Strada Albișoara 4, Atrium",
+    streetAddress: STUDIO_STREET,
     addressLocality: "Chișinău",
     postalCode: "MD-2001",
     addressCountry: "MD",
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: 47.0146631,
-    longitude: 28.8558081,
+    latitude: STUDIO_COORDINATES[0],
+    longitude: STUDIO_COORDINATES[1],
   },
   openingHoursSpecification: [
     {
@@ -38,52 +44,31 @@ export const NeonTattooJsonLd = {
     },
   ],
   sameAs: ["https://instagram.com/trinko_tattoo"],
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+37379146506",
-    contactType: "customer support",
-    availableLanguage: ["ru", "ro"],
-  },
   areaServed: {
     "@type": "City",
     name: "Chișinău",
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Tattoo & Piercing Services",
+    name: "Услуги студии и обучение",
     itemListElement: [
-      {
+      ...packages.map(({ title, price }) => ({
         "@type": "Offer",
-        name: "Маленькая татуировка",
-        price: "300",
-        priceCurrency: "MDL",
-      },
-      {
+        itemOffered: { "@type": "Service", name: title },
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: price,
+          priceCurrency: "MDL",
+        },
+      })),
+      ...coursePrograms.map(({ title, priceEur, days, schedule }) => ({
         "@type": "Offer",
-        name: "Большая татуировка",
-        price: "1200",
-        priceCurrency: "MDL",
-      },
-      {
-        "@type": "Offer",
-        name: "Перманентный макияж",
-        price: "900",
-        priceCurrency: "MDL",
-      },
-      {
-        "@type": "Offer",
-        name: "Пирсинг",
-        price: "150",
-        priceCurrency: "MDL",
-      },
-      {
-        "@type": "Offer",
-        name: "Курсы татуировки (индивидуально)",
-        description:
-          "Индивидуальное обучение татуировке. Теория, практика и сопровождение мастера.",
-        price: "450",
+        name: `${title} татуировки`,
+        description: `Индивидуальное обучение татуировке в Кишинёве, ${days} дней. ${schedule}.`,
+        price: priceEur,
         priceCurrency: "EUR",
-      },
+        url: `${DOMAIN_URL}/#course`,
+      })),
     ],
   },
 };

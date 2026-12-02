@@ -2,6 +2,8 @@ import "leaflet/dist/leaflet.css";
 
 import L from "leaflet";
 
+import { STUDIO_STREET } from "@/lib/config";
+
 export function mountMap(
   element: HTMLDivElement,
   studioCoords: L.LatLngTuple,
@@ -37,7 +39,7 @@ export function mountMap(
 
   // Leaflet positions this outer icon. Only its ink drop and surface ripples move.
   L.marker(studioCoords, {
-    title: "Neon Tattoo, ул. Тигина, 65",
+    title: `Neon Tattoo, ${STUDIO_STREET}`,
     interactive: false,
     keyboard: false,
     icon: L.divIcon({

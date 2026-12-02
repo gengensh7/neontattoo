@@ -4,19 +4,13 @@ import { FadeContent, ScrollFloat } from "@/components/shared/TypographyMotion";
 import { GalleryLightbox } from "../ui/GalleryLightbox";
 import { GalleryMotion } from "../ui/GalleryMotion";
 import { GalleryPrint } from "../ui/GalleryPrint";
+import { portfolioImages } from "./mocks/mocks";
 import { Portfolio } from "./Portfolio";
 
-const openingPhoto = {
-  url: "/images/services-neon-tattoo-studio-1.webp",
-  width: 960,
-  height: 1280,
-  alt: "Тату на плече цветы и бабочки в Кишиневе",
-};
-
 export const Services = () => (
-  <section
+  <div
     id="services"
-    aria-labelledby="services-title"
+    tabIndex={-1}
     className="bg-background relative isolate scroll-mt-24 overflow-clip py-12 md:py-20"
   >
     <GalleryMotion>
@@ -25,7 +19,7 @@ export const Services = () => (
         className="pswp-gallery container"
         itemSelector="a[data-pswp-width]"
       >
-        <div className="flex flex-col gap-7 md:flow-root">
+        <section aria-labelledby="services-title" className="flex flex-col gap-7 md:flow-root">
           <ScrollFloat>
             <h2
               id="services-title"
@@ -34,7 +28,7 @@ export const Services = () => (
               Галерея татуировок
             </h2>
           </ScrollFloat>
-          <GalleryPrint photo={openingPhoto} className="self-center md:float-right" />
+          <GalleryPrint photo={portfolioImages[0]} className="self-center md:float-right" />
           <div className="text-text-secondary flex flex-col items-start gap-4 text-base/relaxed md:float-left md:clear-left md:mt-7 md:w-1/2">
             <FadeContent>
               <p className="text-foreground text-lg/relaxed">
@@ -58,9 +52,9 @@ export const Services = () => (
             </FadeContent>
             <CustomLink className="mt-2" href="#portfolio" text="Перейти в галерею" />
           </div>
-        </div>
+        </section>
         <Portfolio />
       </GalleryLightbox>
     </GalleryMotion>
-  </section>
+  </div>
 );

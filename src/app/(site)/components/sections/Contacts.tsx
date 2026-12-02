@@ -1,6 +1,6 @@
 import { ContactLink } from "@/components/shared/ContactLink";
 import { FadeContent, ScrollFloat } from "@/components/shared/TypographyMotion";
-import { STUDIO_MAP_URL } from "@/lib/config";
+import { STUDIO_MAP_URL, STUDIO_STREET } from "@/lib/config";
 
 import { ContactsScene } from "../ui/ContactsScene";
 import { InkSignature } from "../ui/InkSignature";
@@ -9,6 +9,7 @@ import Map from "../ui/Map";
 export const Contacts = () => (
   <section
     id="contacts"
+    tabIndex={-1}
     aria-labelledby="contacts-title"
     className="border-border scroll-mt-24 border-t"
   >
@@ -32,23 +33,25 @@ export const Contacts = () => (
       <div className="mt-8 flex flex-col gap-8 sm:mt-10 md:flex-row md:items-start lg:mt-12 lg:gap-12">
         <Map />
         <div className="flex flex-col gap-6 md:w-2/5 md:shrink-0 lg:w-1/3">
-          <address className="border-primary-strong/65 border-t pt-4 not-italic">
+          <div className="border-primary-strong/65 border-t pt-4">
             <ScrollFloat>
               <h3 className="text-text-secondary text-sm font-medium">Студия в Кишинёве</h3>
             </ScrollFloat>
-            <ContactLink
-              href={STUDIO_MAP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              text="ул. Тигина, 65"
-              className="mt-1 inline-flex min-h-11 w-fit items-center text-3xl/normal font-medium tracking-tight sm:text-4xl/normal"
-            />
+            <address className="not-italic">
+              <ContactLink
+                href={STUDIO_MAP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                text={STUDIO_STREET}
+                className="mt-1 inline-flex min-h-11 w-fit items-center text-3xl/normal font-medium tracking-tight sm:text-4xl/normal"
+              />
+            </address>
             <FadeContent>
               <p className="text-muted-foreground mt-1 text-sm/relaxed">
                 Ниже Центрального автовокзала
               </p>
             </FadeContent>
-          </address>
+          </div>
 
           <div className="border-border border-t pt-4">
             <ScrollFloat>

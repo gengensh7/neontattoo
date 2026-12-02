@@ -185,7 +185,8 @@ export const Hero = ({ children }: { children: ReactNode }) => {
                 alt=""
                 fill
                 preload
-                sizes="(max-width: 767px) 100vw, (max-width: 1200px) 78vw, 1060px"
+                fetchPriority="high"
+                sizes="(max-height: 559px) and (min-width: 768px) min(70svh, 42vw), (max-width: 1023px) min(100vw, 58svh), min(98svh, 78vw, 1060px)"
                 className="absolute inset-0 size-full object-contain"
               />
               <video

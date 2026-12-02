@@ -1,17 +1,8 @@
 import { CustomLink } from "@/components/shared/CustomLink";
 import { FadeContent, ScrollFloat } from "@/components/shared/TypographyMotion";
-import { STUDIO_MAP_URL } from "@/lib/config";
+import { siteSections, STUDIO_MAP_URL, STUDIO_STREET } from "@/lib/config";
 
 const phone = "tel:+37379146506";
-
-const links = [
-  { href: "#about", text: "О нас" },
-  { href: "#services", text: "Услуги" },
-  { href: "#portfolio", text: "Портфолио" },
-  { href: "#packages", text: "Пакеты" },
-  { href: "#course", text: "Курсы тату" },
-  { href: "#contacts", text: "Контакты" },
-];
 
 const contactLinkClass =
   "link-hover:bg-transparent inline-flex min-h-9 items-center transition-colors pointer-coarse:min-h-11";
@@ -38,8 +29,10 @@ export const Footer = () => {
           </div>
 
           <nav
+            id="footer-navigation"
+            tabIndex={-1}
             aria-labelledby="footer-nav-title"
-            className="w-1/2 min-w-0 pr-3 md:w-auto md:flex-1 md:pt-2 md:pr-0 lg:w-72 lg:flex-none xl:w-80 2xl:w-96"
+            className="w-1/2 min-w-0 scroll-mt-24 pr-3 md:w-auto md:flex-1 md:pt-2 md:pr-0 lg:w-72 lg:flex-none xl:w-80 2xl:w-96"
           >
             <ScrollFloat>
               <h2 id="footer-nav-title" className="text-foreground text-base font-medium">
@@ -47,10 +40,10 @@ export const Footer = () => {
               </h2>
             </ScrollFloat>
             <ul className="mt-1 flex flex-wrap text-sm">
-              {links.map(({ href, text }) => (
-                <li key={href} className="w-full sm:w-1/2">
+              {siteSections.map(({ id, text }) => (
+                <li key={id} className="w-full sm:w-1/2">
                   <a
-                    href={href}
+                    href={`#${id}`}
                     className="text-text-secondary hover:text-primary-hover active:text-primary-active inline-flex min-h-9 items-center rounded-sm font-medium transition-colors duration-150 motion-reduce:transition-none pointer-coarse:min-h-11"
                   >
                     {text}
@@ -77,7 +70,7 @@ export const Footer = () => {
                 <li>
                   <CustomLink
                     href={STUDIO_MAP_URL}
-                    text="ул. Тигина, 65"
+                    text={STUDIO_STREET}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant="text"
@@ -101,7 +94,7 @@ export const Footer = () => {
 
         <div className="border-border mt-6 flex flex-wrap items-center justify-between gap-x-4 border-t pt-2 sm:mt-8">
           <p className="text-muted-foreground py-2 text-xs/5">
-            &copy; {currentYear} Neon Tattoo. All rights reserved.
+            &copy; {currentYear} Neon Tattoo. <span lang="en">All rights reserved.</span>
           </p>
           <CustomLink
             href="#top"

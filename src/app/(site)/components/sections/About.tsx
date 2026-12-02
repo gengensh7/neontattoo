@@ -9,6 +9,7 @@ export const About = () => {
   return (
     <section
       id="about"
+      tabIndex={-1}
       className="about-scene relative z-2 scroll-mt-24 px-(--scene-gutter) pb-20 lg:pb-32"
       aria-labelledby="about-title"
     >

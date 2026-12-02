@@ -1,14 +1,14 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
-import { DOMAIN_URL } from "../lib/config";
+import { DOMAIN_URL } from "@/lib/config";
+
+import { portfolioImages } from "./(site)/components/sections/mocks/mocks";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${DOMAIN_URL}/`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
+      images: portfolioImages.map(photo => `${DOMAIN_URL}${photo.url}`),
     },
   ];
 }

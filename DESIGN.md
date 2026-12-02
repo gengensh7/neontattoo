@@ -74,7 +74,7 @@ Champagne (`--primary`) marks actions, links, selection, and active navigation. 
 
 ### Secondary
 
-Burgundy (`--secondary-accent`) supports a small number of surfaces and never communicates an error. The course bonus panel uses `--accent-surface`, an 18% burgundy mix with the secondary surface.
+Burgundy (`--secondary-accent`) supports a small number of surfaces and never communicates an error. The course inclusions panel uses `--accent-surface`, an 18% burgundy mix with the secondary surface.
 
 ### Neutral
 
@@ -86,7 +86,7 @@ Burgundy (`--secondary-accent`) supports a small number of surfaces and never co
 | `--foreground`                      | Headings and primary reading text                                |
 | `--text-secondary`                  | Supporting prose; 80% foreground mixed with background           |
 | `--muted-foreground`                | Captions and secondary information                               |
-| `--card`, `--card-foreground`       | Secondary / foreground aliases for pricing and course cards      |
+| `--card`, `--card-foreground`       | Secondary / foreground aliases for pricing cards                 |
 | `--popover`, `--popover-foreground` | Raised surface / foreground aliases for popover components       |
 | `--muted`, `--accent`               | Secondary / raised-surface aliases for subdued/interactive areas |
 | `--border`                          | Quiet boundaries; 18% foreground mixed with background           |
@@ -131,14 +131,20 @@ Booking actions use `<CustomLink href="…" text="…" />`. Use `variant="second
 
 Every content heading from `h1` through `h6` uses Scroll Float. Whole words rise by 60% of their height, preserving the connected strokes in Caveat and the original wordmark. The reveal follows scroll from the bottom of the viewport to the 64% line with a 250ms scrub. Words share a 640ms base tween with `sine.out` easing and up to 180ms of stagger across the heading. [React Bits Scroll Float](https://reactbits.dev/text-animations/scroll-float)
 
-Paragraphs, prices, list entries, and captions use Fade Content. Each block fades once from 20% to full opacity in 640ms as its top enters the viewport. The fade continues to completion when scrolling stops. Prose stays in place with no blur or entry delay. Links inside prose keep their interaction cues throughout. [React Bits Fade Content](https://reactbits.dev/animations/fade-content)
+Paragraphs, prices, list entries and captions use Fade Content. Viewport entrances start at 85% opacity so muted text stays readable even when scrolling stops on the first frame. A paragraph reaches full opacity in 640ms independently of further scrolling. Headings share the readable starting opacity and retain their word movement. The timed intro and the film handoff keep their own starting opacity. [React Bits Fade Content](https://reactbits.dev/animations/fade-content)
 
 Use the two components from `src/components/shared/TypographyMotion.tsx` around the existing semantic elements. The Hero wordmark and description enter together on hydration. Their exit and the lower captions follow the film. At the About handoff, the heading and description start transparent and complete their entrance within the existing 0.20 timeline interval. On short screens the handoff text follows normal viewport motion. Reduced motion and JavaScript-free rendering show the complete text in its reading position.
+
+### Semantic content and discovery
+
+Write semantic HTML first and style the owning elements with Tailwind. Each page has one main landmark and a native heading outline. Groups of facts use lists with adjacent labels and values. The project excludes `dl`, `dt` and `dd`. A visible keyboard focus indicator, a skip link and named dialog controls support navigation throughout the page.
+
+Keep the same meaningful text and links available to readers and crawlers in server HTML. Apply GSAP to the rendered content and preserve its accessible name through text splitting. The homepage owns its canonical, Russian search and social copy, and studio structured data through the App Router conventions documented in AGENTS.md.
 
 ## Layout
 
 - The container is centered with 16px horizontal padding. Gallery photographs follow a vertical wave with space on either side for the copy. Reduced motion lays out the portfolio in two columns, three from 768px and four from 1280px. Services use a full-container column of cards. At 768px the photograph and details sit side by side within each card.
-- Sections commonly use 64px vertical spacing, increasing to 96px at 768px. Common section gaps are 40px; cards usually use 24px padding, with 16px on the small course card before 640px.
+- Sections commonly use 64px vertical spacing, increasing to 96px at 768px. Common section gaps are 40px; cards usually use 24px padding, with 20px on the course inclusions panel before 640px.
 - The Hero is `100svh`, with a wide desktop scene and a stacked scene below 1024px. Keep CTA labels readable at narrow and short viewport sizes.
 
 ## Elevation & Depth
@@ -147,7 +153,7 @@ Most surfaces use tonal layering and quiet boundaries. The supplied film and rea
 
 ## Shapes
 
-The base radius comes from `--radius`; About photographs use it directly. Pricing cards and course cards use the larger radius derived by adding 4px. Primary actions and header controls are capsules; circular Pill Nav fills remain clipped within those capsules. Small text links have the frontmatter text-link radius so hover surfaces and focus remain tidy.
+The base radius comes from `--radius`; About photographs use it directly. Pricing cards and the course inclusions panel use the larger radius derived by adding 4px. Primary actions and header controls are capsules; circular Pill Nav fills remain clipped within those capsules. Small text links have the frontmatter text-link radius so hover surfaces and focus remain tidy.
 
 ## Components
 
@@ -162,7 +168,7 @@ Keep generated shadcn files in `src/components/ui/` unchanged. Shared project co
 - **Active/pressed:** primary fill changes to `--primary-active`; secondary actions use a darker surface. Booking buttons may move down 1px. This movement is disabled under reduced motion.
 - **Current section:** Pill Nav keeps its filled state with dark text and `aria-current="location"`. Do not communicate current location with an underline.
 - **Keyboard focus:** a 2px `--ring` outline with 4px offset is the default. Gallery and library controls use inset outlines where an outside outline would be clipped. Never remove a focus indicator without providing an equally visible replacement.
-- **Disabled:** shared buttons suppress interaction and lower opacity. **Invalid:** field boundaries use destructive. **Loading:** the map has a dark placeholder. **Error:** the map presents an accessible Google Maps fallback; the error page and PhotoSwipe errors retain semantic error colors.
+- Disabled controls suppress interaction and lower opacity. Invalid fields use the destructive boundary token.
 - Color/fill transitions are usually 180–200ms. Prefer explicit transitioned properties. Touch targets are generally at least 44px; reduced motion removes nonessential movement and transitions.
 - Selection, caret, native control color scheme, and scrollbars inherit the theme. Preserve text contrast of 4.5:1, or 3:1 for large text; do not use dark gold as body/link text.
 
@@ -171,11 +177,18 @@ Keep generated shadcn files in `src/components/ui/` unchanged. Shared project co
 - **Liquid Glass / Handoff Nav:** the fixed header begins full width, then docks into a capsule after 32px of scroll. Existing bevel displacement, blur, resizing, and neutral highlights remain. Below 1024px it uses the lazy Radix Sheet menu. Reduced transparency uses an opaque dark surface.
 - **Pill Nav:** GSAP owns a scoped, reversible circular fill and rolling text. Active location and keyboard focus share the filled state. Reduced motion uses an opacity-only treatment. Preserve observer/listener cleanup.
 
+### Loading, errors and missing pages
+
+- The homepage renders immediately. Reserve the final area of each asynchronous component. Present the map's short Russian status on its secondary surface and keep the Google Maps link available in its caption. The poster covers the film's initial load. The mobile menu keeps its trigger in place while the Sheet loads and can fall back to the footer navigation.
+- Runtime errors use a descriptive Russian heading, a short recovery message, a champagne retry button and a secondary home link. Keep technical exception details out of the interface. PhotoSwipe uses localized controls and an inline image error.
+- The missing-page composition pairs the 404 numerals with existing gold ink artwork and a Caveat heading. A single champagne link returns to the homepage. Shared GSAP entrance timing applies to the copy, with complete text available on first render and under reduced motion.
+- Add local loading feedback only for real work. Keep page transitions free of blocking preloaders and artificial delays.
+
 ### Hero and About
 
 - The first viewport identifies the studio, Chișinău, and the booking action. On desktop, place the two-line wordmark on the left so it overlaps the square artwork on the right. Below 1024px, place the full square above the single-line wordmark and actions.
 - One GSAP ScrollTrigger timeline pins the stage and advances the video playhead linearly as the ink becomes a koi. The copy fades, the artwork moves toward the vertical center on smaller screens, and the koi descends as About appears. Scrolling back reverses the sequence. The CSS track reserves `340svh` and the scrub is 0.45s. The Typography Motion System controls the text entrances. The booking actions keep their 800ms CSS entrance and 160ms delay. Do not replace this architecture or introduce a global scroll smoother.
-- `public/videos/koi.mp4` is the supplied original, `koi-scroll.mp4` is its optimized copy, and `koi-poster.webp` is the copy's first frame. The video and poster blend their black matte into the near-black background. Keep the poster prioritized through `next/image` and visible during loading or a video error.
+- `public/videos/koi-scroll.mp4` is the optimized film and `public/videos/koi-poster.webp` is its first frame. The video and poster blend their black matte into the near-black background. Keep the poster prioritized through `next/image` and visible during loading or a video error.
 - At reduced motion or viewport heights below 560px, the video is not downloaded and the long track/pin is disabled. Without JavaScript, the poster and normal content flow remain. GSAP scopes revert on cleanup.
 - The lower Hero caption is plain local-service text, not a scroll control.
 
@@ -193,7 +206,7 @@ The four cards pair real studio photographs with starting prices, service lists 
 
 - **Do** use the central semantic tokens, maintain visible focus, and preserve the Russian interface and English project documentation.
 - **Do** preserve Liquid Glass, the header handoff, Pill Nav, GSAP lifecycle cleanup, original photography, and media/fallback behavior.
-- **Do** keep studio facts, contact channels, starting prices, and course terms intact. The unresolved address disagreement remains documented in `PRODUCT.md`.
+- **Do** keep studio facts, contact channels, starting prices and course terms consistent with the visible page and `PRODUCT.md`.
 - **Don't** add decorative icons/arrows to text buttons or links, or underlines in any state; functional control icons remain necessary.
 - **Don't** use dark gold for small text, green as brand decoration, or gold/burgundy in place of semantic status colors.
 - **Don't** add decorative effects, a global scroll smoother, testimonials, claims, booking confirmations, or a new submission flow during a visual refresh.

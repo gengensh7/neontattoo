@@ -23,7 +23,7 @@ pnpm start
 
 `pnpm start` requires a completed production build. Plain `pnpm build` runs IndexNow after a successful build and can make network requests; use the dry-run environment variable for local verification. Next.js build/font loading may still require network access independently of IndexNow.
 
-The homepage is composed in `src/app/(site)/page.tsx`. Generated shadcn primitives are in `src/components/ui/` and must not be edited directly. Shared project components live in `src/components/shared/`. The mobile menu imports the default shadcn Sheet directly. Section-specific UI is in `src/app/(site)/components/`. Fonts are Roboto and Sedgwick Ave Display, loaded through `next/font/google`. There is no custom backend, database, authentication, or booking form.
+The homepage is composed in `src/app/(site)/page.tsx`. Generated shadcn primitives are in `src/components/ui/` and must not be edited directly. Shared project components live in `src/components/shared/`. The mobile menu imports the default shadcn Sheet directly. Section-specific UI is in `src/app/(site)/components/`. Roboto, Caveat and Sedgwick Ave Display load through `next/font/google`. There is no custom backend, database, authentication, or booking form.
 
 ## Design-system maintenance
 
@@ -68,9 +68,9 @@ The header begins full width and docks into a glass capsule after 32px of scroll
 
 Hero copy enters through CSS from the first styled paint: 800ms, the existing header easing curve, and 0/80/160ms delays. Hydration does not reset already-visible copy to transparent. A server-rendered `pinSpacer` keeps the scene subtree stable during pin/refresh and prevents entrance animations from restarting when elements move.
 
-The original `public/videos/koi.mp4` was supplied by the user and is unchanged. `koi-scroll.mp4` is its 1080 × 1080 H.264 copy at 25fps, without B-frames or audio, with a keyframe every four frames (160ms) and faststart. `koi-poster.webp` is the copy's first frame. It loads with priority through `next/image` and stays beneath the video during loading/errors. One square asset serves all screen sizes with `object-fit: contain`; its black matte blends into the dark stage.
+The repository ships `koi-scroll.mp4`, the 1080 × 1080 H.264 copy of the supplied film at 25fps, without B-frames or audio, with a keyframe every four frames (160ms) and faststart. `koi-poster.webp` is its first frame. It loads with priority through `next/image` and stays beneath the video during loading/errors. One square asset serves all screen sizes with `object-fit: contain`; its black matte blends into the dark stage.
 
-To reproduce the assets with an existing FFmpeg installation:
+To reproduce the assets, supply the original film as `public/videos/koi.mp4` and run FFmpeg.
 
 ```bash
 ffmpeg -i public/videos/koi.mp4 -map_metadata -1 -an \
@@ -84,6 +84,6 @@ ffmpeg -i public/videos/koi-scroll.mp4 -frames:v 1 \
 
 At `prefers-reduced-motion: reduce` or viewport heights below 560px, the video is not downloaded and the long track/pin is disabled. Without JavaScript, the poster, contacts, and normal section sequence remain usable. Video failures keep the poster and content available. Seek requests coalesce to the latest requested frame and wait for any ongoing decode. Handlers, video state, and ScrollTrigger are cleaned up on teardown.
 
-## Known content issue
+## Search and recovery checks
 
-The visible address and map use Tighina 65, while JSON-LD uses Strada Albișoara 4, Atrium, with different coordinates. Confirm the real address before editing those facts; the design update does not choose between them. Starting prices and contact links are not final quotes or completed bookings.
+The homepage owns the canonical URL, social preview and `TattooParlor` JSON-LD. The sitemap lists the homepage and its ten portfolio photos. On a local production build, request a missing nested URL and check for HTTP 404, a dedicated title and the framework's `noindex` directive. The studio address and map coordinates come from `src/lib/config.ts`. Service prices are minimums in MDL, and each training program has its own fixed price in EUR.

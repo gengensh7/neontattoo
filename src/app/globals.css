@@ -509,6 +509,10 @@ a:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  [data-slot="sheet-content"],
+  [data-slot="sheet-overlay"] {
+    animation: none;
+  }
   .site-header-bar,
   .site-header-glass {
     transition: none;

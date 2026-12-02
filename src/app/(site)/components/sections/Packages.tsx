@@ -7,6 +7,7 @@ import { packages } from "./mocks/mocks";
 export const Packages = () => (
   <section
     id="packages"
+    tabIndex={-1}
     aria-labelledby="packages-title"
     className="relative isolate container flex scroll-mt-24 flex-col gap-7 overflow-y-clip pt-16 pb-10 md:gap-10 md:pt-24 md:pb-14"
   >

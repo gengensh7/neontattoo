@@ -1,51 +1,82 @@
 export const portfolioImages = [
   {
+    url: "/images/services-neon-tattoo-studio-1.webp",
+    width: 960,
+    height: 1280,
+    alt: "Татуировка с цветами и бабочками на плече",
+  },
+  {
     url: "/images/portfolio-neon-tattoo-studio-1.webp",
     width: 960,
     height: 1280,
-    alt: "Татуировка с вороном и часами на предплечье, студия Neon Tattoo в Кишинёве",
+    alt: "Ворон и геометрический орнамент на предплечье",
   },
   {
     url: "/images/portfolio-neon-tattoo-studio-2.webp",
     width: 1024,
     height: 1162,
-    alt: "Перманентный макияж, студия Neon Tattoo в Кишинёве",
+    alt: "Глаз с перманентной стрелкой крупным планом",
   },
   {
     url: "/images/portfolio-neon-tattoo-studio-3.webp",
     width: 853,
     height: 1280,
-    alt: "Пирсинг пупка, студия Neon Tattoo в Кишинёве",
+    alt: "Пирсинг пупка с голубым камнем",
   },
   {
     url: "/images/portfolio-neon-tattoo-studio-4.webp",
     width: 960,
     height: 1280,
-    alt: "Татуировка с цветами на ноге, студия Neon Tattoo в Кишинёве",
+    alt: "Тонкие стебли и полевые цветы на голени",
   },
   {
     url: "/images/portfolio-neon-tattoo-studio-5.webp",
     width: 988,
     height: 1280,
-    alt: "Татуировка с цветами на спине, студия Neon Tattoo в Кишинёве",
+    alt: "Вертикальный растительный орнамент вдоль позвоночника",
   },
   {
     url: "/images/portfolio-neon-tattoo-studio-6.webp",
     width: 960,
     height: 1280,
-    alt: "Татуировка с ангелом на теле, студия Neon Tattoo в Кишинёве",
+    alt: "Контурная фигура в орнаментальной рамке на боку",
   },
   {
     url: "/images/portfolio-neon-tattoo-studio-7.webp",
     width: 960,
     height: 1280,
-    alt: "Татуировка с цветами на животе, студия Neon Tattoo в Кишинёве",
+    alt: "Небольшая цветочная ветвь на животе",
   },
   {
     url: "/images/portfolio-neon-tattoo-studio-8.webp",
     width: 960,
     height: 1280,
-    alt: "Татуировка рака на плече, студия Neon Tattoo в Кишинёве",
+    alt: "Крупная татуировка рака на плече",
+  },
+  {
+    url: "/images/services-neon-tattoo-studio-2.webp",
+    width: 961,
+    height: 1280,
+    alt: "Ангел с расправленными крыльями и нимбом на боку",
+  },
+];
+
+export const coursePrograms = [
+  {
+    title: "Базовый курс",
+    priceEur: 450,
+    days: 5,
+    schedule: "1 день теории и 4 дня практики",
+    practice:
+      "Вы выполните четыре татуировки, осваивая контур, плотный закрас, тени, випшейдинг и работу с цветом.",
+  },
+  {
+    title: "Расширенный курс",
+    priceEur: 550,
+    days: 7,
+    schedule: "1 день теории и 6 дней практики",
+    practice:
+      "Вы выполните шесть татуировок, освоите все основные техники и уделите больше времени индивидуальной отработке сложных приёмов.",
   },
 ];
 

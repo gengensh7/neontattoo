@@ -53,7 +53,6 @@ export function CourseTimeline({ children }: { children: ReactNode }) {
             refreshPriority: -1,
             invalidateOnRefresh: true,
             onRefresh: self => {
-              // Measure the actual marker centers. The practical chapter is longer than the others.
               const centers = stops.map(stop => {
                 const rect = stop.getBoundingClientRect();
                 return rect.top + rect.height / 2;
@@ -113,29 +112,29 @@ export function CourseTimeline({ children }: { children: ReactNode }) {
   return (
     <div
       ref={rootRef}
-      className="mt-12 flex flex-col gap-7 md:mt-16 md:flex-row md:items-start md:gap-10 lg:gap-16 xl:gap-24"
+      className="mt-8 flex flex-col gap-4 md:mt-10 md:flex-row md:items-start md:gap-8 lg:gap-12"
     >
-      <div className="flex items-center justify-between gap-3 md:top-28 md:w-2/5 md:shrink-0 md:flex-col md:items-start md:gap-6 md:motion-safe:sticky">
+      <div className="flex items-center justify-between gap-3 md:top-28 md:w-1/3 md:shrink-0 md:flex-col md:items-start md:gap-3 md:motion-safe:sticky">
         <ScrollFloat>
           <h3
             id="course-program-title"
-            className="text-3xl leading-none font-medium tracking-tight text-balance sm:text-4xl lg:text-6xl xl:text-7xl"
+            className="text-3xl leading-none font-medium tracking-tight text-balance sm:text-4xl lg:text-5xl"
           >
-            Программа обучения
+            Программы обучения
           </h3>
         </ScrollFloat>
         <div
           ref={artRef}
           aria-hidden="true"
-          className="pointer-events-none w-1/3 shrink-0 select-none sm:w-40 md:w-full"
+          className="pointer-events-none w-20 shrink-0 select-none sm:w-28 md:w-48 lg:w-56"
         >
           <Image
             src="/images/liquid-splash-3.webp"
             width={1536}
             height={1024}
             alt=""
-            sizes="(min-width: 1536px) 600px, (min-width: 768px) 38vw, (min-width: 640px) 160px, 33vw"
-            className="h-auto w-full object-contain md:max-h-[36svh]"
+            sizes="(min-width: 1024px) 224px, (min-width: 768px) 192px, (min-width: 640px) 112px, 80px"
+            className="h-auto w-full object-contain"
             onError={() => {
               if (artRef.current) artRef.current.hidden = true;
               ScrollTrigger.refresh();

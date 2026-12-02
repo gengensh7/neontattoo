@@ -5,13 +5,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 
-import { FadeContent } from "@/components/shared/TypographyMotion";
-
-export function CourseScene({ children }: { children: ReactNode }) {
+export function CourseScene({ children, intro }: { children: ReactNode; intro: ReactNode }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLDivElement>(null);
-  const captionRef = useRef<HTMLElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
   const [imageFailed, setImageFailed] = useState(false);
 
   useLayoutEffect(() => {
@@ -22,8 +20,8 @@ export function CourseScene({ children }: { children: ReactNode }) {
     const track = trackRef.current;
     const stage = stageRef.current;
     const photo = photoRef.current;
-    const caption = captionRef.current;
-    if (!track || !stage || !photo || !caption) return;
+    const intro = introRef.current;
+    if (!track || !stage || !photo || !intro) return;
 
     const aperture = stage.querySelector<HTMLElement>(".course-aperture")!;
     const [leftWord, rightWord] = stage.querySelectorAll<HTMLElement>(".course-word");
@@ -31,8 +29,9 @@ export function CourseScene({ children }: { children: ReactNode }) {
     const media = gsap.matchMedia();
     media.add(
       {
-        motion: "(prefers-reduced-motion: no-preference)",
-        stacked: "(max-width: 847px) and (min-height: 500px)",
+        motion:
+          "(prefers-reduced-motion: no-preference) and ((min-width: 640px) or (min-height: 500px))",
+        stacked: "(max-width: 1023px) and (min-height: 500px)",
       },
       context => {
         if (!context.conditions?.motion) return;
@@ -48,15 +47,15 @@ export function CourseScene({ children }: { children: ReactNode }) {
           const right = frame.right - slot.right;
           const bottom = frame.bottom - slot.bottom;
           const left = slot.left - frame.left;
-          const line = stacked
-            ? leftWord.offsetHeight + parseFloat(getComputedStyle(title).rowGap)
-            : 0;
+          const gap = parseFloat(getComputedStyle(title).rowGap);
+          const topLine = stacked ? leftWord.offsetHeight + gap : 0;
+          const bottomLine = stacked ? rightWord.offsetHeight + gap : 0;
           return {
             closed: `inset(${top}px ${right}px ${bottom}px ${left}px round ${leftWord.offsetHeight / 2}px)`,
-            open: `inset(${line}px 0px ${line}px 0px round ${getComputedStyle(photo).borderRadius})`,
-            firstTravel: stacked ? line - top : -left,
-            lastTravel: stacked ? bottom - line : right,
-            captionLift: (frame.height - title.offsetHeight) / 2,
+            open: `inset(${topLine}px 0px ${bottomLine}px 0px round ${getComputedStyle(photo).borderRadius})`,
+            firstTravel: stacked ? topLine - top : -left,
+            lastTravel: stacked ? bottom - bottomLine : right,
+            introLift: (frame.height - title.offsetHeight) / 2,
           };
         };
 
@@ -88,10 +87,10 @@ export function CourseScene({ children }: { children: ReactNode }) {
           .fromTo(
             rightWord,
             { [axis]: 0, skewX: 0 },
-            { [axis]: () => opening.lastTravel, skewX: -12 },
+            { [axis]: () => opening.lastTravel, skewX: stacked ? 0 : -12 },
             0
           )
-          .fromTo(caption, { y: () => -opening.captionLift }, { y: 0 }, 0);
+          .fromTo(intro, { y: () => -opening.introLift }, { y: 0 }, 0);
 
         return () => {
           delete track.dataset.expanding;
@@ -104,7 +103,7 @@ export function CourseScene({ children }: { children: ReactNode }) {
 
   return (
     <div ref={trackRef} className="group/course relative">
-      <figure ref={stageRef} className="top-24 group-data-expanding/course:sticky">
+      <div ref={stageRef} className="top-24 group-data-expanding/course:sticky">
         <div className="relative isolate overflow-clip">
           <div className="z-10 mb-5 flex items-center group-data-expanding/course:absolute group-data-expanding/course:inset-0 group-data-expanding/course:mb-0">
             {children}
@@ -112,7 +111,7 @@ export function CourseScene({ children }: { children: ReactNode }) {
           {!imageFailed && (
             <div
               ref={photoRef}
-              className="bg-secondary relative h-88 max-h-[62svh] overflow-hidden rounded-xl group-data-[expanding=stacked]/course:h-116 sm:h-96 md:h-112 md:group-data-[expanding=stacked]/course:h-160 lg:h-128 xl:h-144"
+              className="bg-secondary relative h-88 max-h-[62svh] overflow-hidden rounded-xl group-data-[expanding=stacked]/course:h-116 sm:h-96 md:h-112 md:group-data-[expanding=stacked]/course:h-160 lg:h-128 xl:h-112"
             >
               <Image
                 src="/images/about-neon-tattoo-studio-1.webp"
@@ -125,23 +124,9 @@ export function CourseScene({ children }: { children: ReactNode }) {
             </div>
           )}
         </div>
-        <figcaption
-          ref={captionRef}
-          className="relative flex items-center justify-center gap-4 pt-4"
-        >
-          <span aria-hidden="true" className="bg-primary-strong h-px w-6 shrink-0 sm:w-12" />
-          <FadeContent>
-            <p className="text-muted-foreground text-center text-sm sm:text-base">
-              Курсы тату-мастера в Кишинёве
-            </p>
-          </FadeContent>
-          <span aria-hidden="true" className="bg-primary-strong h-px w-6 shrink-0 sm:w-12" />
-        </figcaption>
-      </figure>
-      <div
-        aria-hidden="true"
-        className="hidden h-80 max-h-[55svh] group-data-expanding/course:block md:h-96 xl:h-112"
-      />
+        <div ref={introRef}>{intro}</div>
+      </div>
+      <div aria-hidden="true" className="hidden h-40 group-data-expanding/course:block md:h-56" />
     </div>
   );
 }

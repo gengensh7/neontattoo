@@ -3,9 +3,9 @@
 ## Architecture and structure
 
 - A Russian-language, single-page studio website built with Next.js 16 App Router, React 19, strict TypeScript, and Tailwind CSS 4. Use pnpm and `pnpm-lock.yaml`. The `@/*` alias resolves to `src/*`.
-- `src/app/(site)/page.tsx` composes the sections. The route-group layout adds the header and footer; `src/app/layout.tsx` supplies fonts, metadata, JSON-LD, and Google Analytics.
+- `src/app/(site)/page.tsx` composes the sections and owns the homepage metadata and studio JSON-LD. The route-group layout adds the skip link, header, main landmark and footer. The root layout supplies fonts, shared metadata, viewport settings and Google Analytics.
 - `src/app/(site)/components/sections/` contains page content; `sections/mocks/mocks.ts` contains portfolio and pricing data. The adjacent `components/ui/` contains gallery, map, navigation, and pricing components. Generated shadcn Button and Sheet primitives live in `src/components/ui/`; shared project components live in `src/components/shared/`.
-- `src/lib/config.ts` owns the domain and map link. SEO lives in `src/lib/seo/`, `src/app/(site)/seo/`, `robots.ts`, `sitemap.ts`, and `manifest.json`. Images live in `public/images/`; the supplied film, optimized scroll video, and first-frame poster live in `public/videos/`. `scripts/` contains IndexNow and its tests.
+- `src/lib/config.ts` owns the domain, navigation destinations, confirmed street address, map coordinates and map link. SEO lives in `src/lib/seo/`, `src/app/(site)/seo/`, `robots.ts`, `sitemap.ts` and `manifest.json`. Images live in `public/images/`. The optimized scroll video and first-frame poster ship in `public/videos/`. `scripts/` contains IndexNow and its tests.
 - Existing interactions use GSAP/ScrollTrigger, PhotoSwipe, Leaflet/OpenStreetMap, and Radix Dialog. Swiper, react-scroll, and Lucide are also installed. Hero currently uses a video timeline, not a Swiper carousel. Use Server Components by default; introduce client boundaries only for state, effects, or browser APIs. There is no custom API, database, or authentication.
 
 ## Workflow and checks
@@ -20,6 +20,19 @@
 - Run Playwright MCP and Chrome DevTools MCP in headless mode. Open visible browser windows only at the user's explicit request. Set Playwright's global `--output-dir` to an absolute path in a dedicated temporary directory outside the repository.
 - Save browser screenshots, logs, YAML snapshots, traces, and other temporary artifacts in that external directory. For every explicitly named artifact, pass an absolute path there to the tool's `filename` or `filePath` parameter. Playwright resolves relative names against the workspace root even when `--output-dir` is set. Use an absolute path outside the repository for Chrome DevTools' optional `--logFile` as well.
 - Inspect temporary directories before deleting them and preserve useful project materials. Use the existing `DESIGN.md` and `PRODUCT.md` for Impeccable work. Create an additional design brief only when needed.
+
+## Semantic HTML, accessibility and SEO
+
+- Start with the server-rendered document. Give each page one `main` landmark, one descriptive `h1` and a logical heading hierarchy. Use sections, navigation, lists, figures and captions for their native meanings. Keep headings outside `address`. Project convention prohibits `dl`, `dt` and `dd`. Group each label with its value in a paragraph or list item.
+- Use links with real destinations for navigation and buttons for actions. Keep a keyboard-visible skip link, working fragment targets, Russian control names and visible focus. On dialog dismissal, restore focus to the opener or to the selected destination. Give informative photos descriptive alt text and decorative artwork empty alt text.
+- Use the Next.js Metadata API in Server Components. Keep `metadataBase` and brand defaults in the root layout. Put titles, descriptions, canonical URLs, social previews and indexing directives on the route they describe. Keep the LocalBusiness subtype `TattooParlor` on the homepage. Derive prices and location from the same data as the visible content. Publish only confirmed business facts.
+- Keep the sitemap limited to canonical, indexable pages and their relevant images. Supply a modification date only when the actual content change date is known. Verify the raw production HTML, robots.txt, sitemap.xml, response status and robots directives for a real missing URL.
+- Preserve headings, links, photos, prices and contacts in HTML before hydration. GSAP enhances these elements after mount. Check reading order, accessible names, reduced motion and JavaScript-free rendering. Reserve media dimensions and measure LCP, CLS and interaction latency on the production build.
+
+## Loading and recovery
+
+- Place feedback where the visitor is waiting. Reserve its final dimensions, keep recovery actions reachable and announce meaningful status changes. Add a route loading boundary or skeleton only for an actual asynchronous wait. Avoid artificial delays and blocking page preloaders.
+- Use the Black & Champagne Gold status treatments in DESIGN.md. Keep map loading and failure inside the map frame, gallery failures inside the viewer, and the Hero poster behind the film. Show a plain-language runtime error with a retry button. The 404 page has a home link, its own title, HTTP 404 and `noindex`.
 
 ## Tailwind-first styling
 
@@ -57,4 +70,4 @@
 - Do not put secrets in client code or `public/`; the IndexNow verification key is intentionally public. Use `rel="noopener noreferrer"` for external `target="_blank"` links. Do not insert untrusted HTML. JSON-LD already escapes `<`.
 - Preserve `next/image` optimization, dimensions, and priority loading of the first Hero image. Load heavy client libraries only when needed. The gallery and map already use dynamic imports; the map initializes near the viewport and has a fallback. Clean up observers, handlers, video seeking, and library instances.
 - For GSAP in the existing dependency set, retain scoped `gsap.matchMedia()` with `revert()` cleanup; do not add `@gsap/react` just to replace working lifecycle code. Keep the scroll timeline on one top-level ScrollTrigger and animate its children rather than the pinned stage.
-- For contact, pricing, or SEO changes, cross-check the visible page, `mocks.ts`, `config.ts`, metadata, and JSON-LD. The visible page/map use Tighina 65, while JSON-LD uses Strada Albișoara 4, Atrium, with different coordinates. Do not choose the correct address without confirmation.
+- For contact, pricing or SEO changes, cross-check the visible page, map, `mocks.ts`, `config.ts`, metadata and JSON-LD. The confirmed address is 65 Tighina Street, Chișinău.

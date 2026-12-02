@@ -24,9 +24,9 @@ const viewport = {
   end: "clamp(top 64%)",
 };
 
-function entrance(element: HTMLElement, effect: Effect, fromOpacity?: number) {
+function entrance(element: HTMLElement, effect: Effect, fromOpacity: number) {
   if (effect === "fade-content") {
-    return gsap.fromTo(element, { opacity: fromOpacity ?? 0.2 }, { ...timing, opacity: 1 });
+    return gsap.fromTo(element, { opacity: fromOpacity }, { ...timing, opacity: 1 });
   }
 
   const runs = element.querySelectorAll("[data-float-text]");
@@ -38,7 +38,7 @@ function entrance(element: HTMLElement, effect: Effect, fromOpacity?: number) {
   });
   return gsap.fromTo(
     words,
-    { opacity: fromOpacity ?? 0.2, yPercent: 60 },
+    { opacity: fromOpacity, yPercent: 60 },
     { ...timing, opacity: 1, yPercent: 0, stagger: { amount: 0.18 } }
   );
 }
@@ -67,7 +67,8 @@ function TextMotion({ effect, children, playback = "viewport" }: MotionProps & {
     media.add(
       query,
       () => {
-        const tween = entrance(element, effect);
+        // A scrub can rest on its first frame. Keep even muted reading text legible there.
+        const tween = entrance(element, effect, playback === "intro" ? 0.2 : 0.85);
         if (playback !== "intro") {
           ScrollTrigger.create({
             trigger: element,
