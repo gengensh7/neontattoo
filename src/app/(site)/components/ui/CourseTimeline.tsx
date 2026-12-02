@@ -2,10 +2,11 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 
 import { ScrollFloat } from "@/components/shared/TypographyMotion";
+
+import { CourseProgramArt } from "./CourseProgramArt";
 
 export function CourseTimeline({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -112,35 +113,18 @@ export function CourseTimeline({ children }: { children: ReactNode }) {
   return (
     <div
       ref={rootRef}
-      className="mt-8 flex flex-col gap-4 md:mt-10 md:flex-row md:items-start md:gap-8 lg:gap-12"
+      className="mt-12 flex flex-col gap-7 md:mt-16 lg:mt-20 lg:flex-row lg:items-start lg:gap-10 xl:mt-24 xl:gap-16"
     >
-      <div className="flex items-center justify-between gap-3 md:top-28 md:w-1/3 md:shrink-0 md:flex-col md:items-start md:gap-3 md:motion-safe:sticky">
+      <div className="flex flex-col-reverse items-center gap-3 text-center lg:top-28 lg:w-3/8 lg:shrink-0 lg:flex-col lg:items-start lg:gap-4 lg:text-left lg:motion-safe:sticky">
         <ScrollFloat>
           <h3
             id="course-program-title"
-            className="text-3xl leading-none font-medium tracking-tight text-balance sm:text-4xl lg:text-5xl"
+            className="text-2xl leading-none font-medium tracking-tight text-balance sm:text-3xl md:text-4xl lg:text-5xl"
           >
             Программы обучения
           </h3>
         </ScrollFloat>
-        <div
-          ref={artRef}
-          aria-hidden="true"
-          className="pointer-events-none w-20 shrink-0 select-none sm:w-28 md:w-48 lg:w-56"
-        >
-          <Image
-            src="/images/liquid-splash-3.webp"
-            width={1536}
-            height={1024}
-            alt=""
-            sizes="(min-width: 1024px) 224px, (min-width: 768px) 192px, (min-width: 640px) 112px, 80px"
-            className="h-auto w-full object-contain"
-            onError={() => {
-              if (artRef.current) artRef.current.hidden = true;
-              ScrollTrigger.refresh();
-            }}
-          />
-        </div>
+        <CourseProgramArt ref={artRef} />
       </div>
       <div ref={trackRef} className="relative isolate min-w-0 flex-1">
         <span

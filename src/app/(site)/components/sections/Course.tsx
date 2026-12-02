@@ -20,54 +20,41 @@ export function Course() {
       aria-labelledby="course-title"
       className="container scroll-mt-24 pb-16 md:pb-24"
     >
-      <CourseScene
-        intro={
-          <div className="flex flex-col gap-3 pt-5 md:flex-row md:items-baseline md:justify-between md:gap-12">
-            <FadeContent>
-              <p className="text-text-secondary text-base leading-relaxed text-pretty md:text-xl">
-                Индивидуальное обучение татуировке с нуля. Под руководством мастера вы будете
-                работать с живыми моделями, соберёте первые работы для портфолио и освоите техники
-                для начала самостоятельной практики.
-              </p>
-            </FadeContent>
-            <FadeContent>
-              <p className="text-muted-foreground shrink-0 text-sm md:text-right">
-                Стоимость обучения{" "}
-                <strong className="text-primary ml-1 text-2xl font-medium tabular-nums md:mt-1 md:ml-0 md:block md:text-4xl">
-                  от {Math.min(...coursePrograms.map(program => program.priceEur))} €
-                </strong>
-              </p>
-            </FadeContent>
-          </div>
-        }
-      >
+      <CourseScene>
         <ScrollFloat>
           <h2
             id="course-title"
-            className="text-foreground font-headline text-display-compact leading-display-compact tracking-display text-shadow-display lg:text-display lg:leading-display wide-low:text-display-low wide-short:text-display-short wide-short:leading-display-short m-0 w-full text-center font-bold text-balance group-data-expanding/course:flex group-data-expanding/course:items-center group-data-expanding/course:justify-center group-data-expanding/course:gap-2 group-data-[expanding=stacked]/course:flex-col sm:group-data-expanding/course:gap-4"
+            className="text-foreground font-headline leading-display-compact tracking-display text-shadow-display md:text-display-compact lg:leading-display m-0 text-center text-5xl font-bold text-balance max-[374px]:text-4xl sm:text-7xl lg:text-7xl xl:text-8xl 2xl:text-9xl"
           >
-            <span className="course-word min-w-0">
-              <span data-float-text>Курсы</span>
-            </span>{" "}
-            <span
-              aria-hidden="true"
-              className="course-aperture hidden h-10 w-20 shrink-0 group-data-expanding/course:block sm:h-14 sm:w-24"
-            />
-            <span className="course-word min-w-0 group-data-[expanding=inline]/course:text-left">
-              <span data-float-text className="whitespace-nowrap">
-                тату-мастера
-              </span>{" "}
-              <span data-float-text className="group-data-expanding/course:block">
-                в Кишинёве
-              </span>
-            </span>
+            Курсы тату-мастера в Кишинёве
           </h2>
         </ScrollFloat>
       </CourseScene>
 
+      <div className="flex flex-col gap-3 pt-5 md:flex-row md:items-baseline md:justify-between md:gap-12">
+        <FadeContent>
+          <p className="text-text-secondary text-base leading-relaxed text-pretty md:text-xl">
+            Индивидуальное обучение татуировке с нуля. Под руководством мастера вы будете работать с
+            живыми моделями, соберёте первые работы для портфолио и освоите техники для начала
+            самостоятельной практики.
+          </p>
+        </FadeContent>
+        <FadeContent>
+          <p className="text-muted-foreground shrink-0 text-sm md:text-right">
+            Стоимость обучения{" "}
+            <strong className="text-primary ml-1 text-2xl font-medium tabular-nums md:mt-1 md:ml-0 md:block md:text-4xl">
+              от {Math.min(...coursePrograms.map(program => program.priceEur))} €
+            </strong>
+          </p>
+        </FadeContent>
+      </div>
+
       <CourseTimeline>
         {coursePrograms.map(({ title, priceEur, days, schedule, practice }) => (
-          <li key={title} className="course-step group/step relative pl-7 not-last:pb-6 sm:pl-9">
+          <li
+            key={title}
+            className="course-step group/step relative pl-7 not-last:pb-8 sm:pl-9 lg:not-last:pb-10"
+          >
             <span
               aria-hidden="true"
               className="bg-primary-strong/50 absolute top-5 left-2 h-full w-0.5 -translate-x-1/2 group-last/step:hidden"
@@ -90,10 +77,12 @@ export function Course() {
               </FadeContent>
             </div>
             <FadeContent>
-              <p className="mt-2 font-medium">{schedule}</p>
+              <p className="mt-4 font-medium">{schedule}</p>
             </FadeContent>
             <FadeContent>
-              <p className="text-text-secondary mt-1 leading-relaxed text-pretty">{practice}</p>
+              <p className="text-text-secondary mt-1.5 max-w-lg leading-relaxed text-pretty">
+                {practice}
+              </p>
             </FadeContent>
           </li>
         ))}

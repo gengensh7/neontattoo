@@ -9,7 +9,6 @@ import { Hamburger } from "./ui/Hamburger";
 import { Logo } from "./ui/Logo";
 import { Navigation } from "./ui/Navigation";
 
-// Encode the normal of the capsule's bevel as an SVG displacement map.
 function updateGlassMap(bar: HTMLElement, image: SVGFEImageElement) {
   const { width: barWidth, height: barHeight } = bar.getBoundingClientRect();
   const width = Math.round(barWidth);
