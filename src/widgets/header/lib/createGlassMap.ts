@@ -1,32 +1,25 @@
-export function createGlassMap(width: number, height: number): string | null {
-  if (!width || !height) return null;
+export function createGlassMap(width: number, height: number): string {
+  const radius = Math.min(width, height) / 2;
+  const edge = radius * 0.07;
 
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const context = canvas.getContext("2d");
-  if (!context) return null;
-
-  const pixels = context.createImageData(width, height);
-  const radius = height / 2;
-  const bevel = Math.min(14, radius);
-
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const dx = x - Math.max(radius, Math.min(width - radius, x));
-      const dy = y - radius;
-      const distance = Math.hypot(dx, dy);
-      const depth = radius - distance;
-      const strength =
-        depth >= 0 && depth < bevel && distance > 0 ? Math.pow(1 - depth / bevel, 2) : 0;
-      const index = (y * width + x) * 4;
-      pixels.data[index] = 128 + (distance ? (dx / distance) * strength * 127 : 0);
-      pixels.data[index + 1] = 128 + (distance ? (dy / distance) * strength * 127 : 0);
-      pixels.data[index + 2] = 128;
-      pixels.data[index + 3] = 255;
-    }
-  }
-
-  context.putImageData(pixels, 0, 0);
-  return canvas.toDataURL();
+  // The gradients encode displacement. Neutral gray keeps the center of the capsule still.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+    <defs>
+      <linearGradient id="horizontal" x1="100%" x2="0%">
+        <stop stop-color="red" stop-opacity="0"/><stop offset="1" stop-color="red"/>
+      </linearGradient>
+      <linearGradient id="vertical" x2="0%" y2="100%">
+        <stop stop-color="blue" stop-opacity="0"/><stop offset="1" stop-color="blue"/>
+      </linearGradient>
+      <filter id="soften" filterUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">
+        <feGaussianBlur stdDeviation="8"/>
+      </filter>
+    </defs>
+    <rect width="100%" height="100%" fill="black"/>
+    <rect width="100%" height="100%" rx="${radius}" fill="url(#horizontal)"/>
+    <rect width="100%" height="100%" rx="${radius}" fill="url(#vertical)" style="mix-blend-mode:difference"/>
+    <rect x="${edge}" y="${edge}" width="${width - 2 * edge}" height="${height - 2 * edge}"
+      rx="${radius - edge}" fill="gray" fill-opacity="0.93" filter="url(#soften)"/>
+  </svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }

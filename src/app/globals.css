@@ -93,7 +93,7 @@
   --warning: #f3c969;
 
   --glass-surface: color-mix(in srgb, var(--secondary) 88%, transparent);
-  --glass-translucent: color-mix(in srgb, var(--secondary) 72%, transparent);
+  --glass-translucent: color-mix(in srgb, var(--background) 60%, transparent);
   --glass-highlight: color-mix(in srgb, var(--foreground) 38%, transparent);
   --glass-edge: color-mix(in srgb, var(--foreground) 18%, transparent);
   --shadow-color: #000;
@@ -144,6 +144,15 @@ a:focus-visible {
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
+}
+
+a[href] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* WebKit marks tapped fragment destinations as focus-visible, including an entire section. */
+:root:not([data-keyboard-navigation]) :where(main, section, div, nav)[id][tabindex="-1"]:focus {
+  outline: none;
 }
 
 .portfolio-image:focus-visible {
@@ -433,48 +442,54 @@ a:focus-visible {
 }
 
 .site-header-glass {
-  border-radius: 999px;
-  background: var(--glass-surface);
+  background: var(--secondary);
   box-shadow:
     0 12px 32px color-mix(in srgb, var(--shadow-color) 22%, transparent),
-    inset 0 1px 1px var(--glass-highlight),
-    inset 0 -1px 1px var(--glass-edge),
-    inset 0 8px 12px -10px var(--glass-highlight),
-    inset 0 -8px 12px -10px var(--glass-edge);
-  transition: opacity 350ms ease;
+    inset 0 0 2px 1px var(--glass-highlight),
+    inset 0 0 10px 4px var(--glass-edge);
+  transition: opacity 260ms ease-out;
 }
 
-@supports (backdrop-filter: blur(1px)) {
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header-glass {
     background: var(--glass-translucent);
-    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4) brightness(1.04);
+    backdrop-filter: blur(12px) saturate(1.4) brightness(1.04);
   }
 }
 
-@supports (backdrop-filter: url("#nav-glass")) {
-  .site-header[data-refractive="true"] .site-header-glass {
-    backdrop-filter: url("#nav-glass") blur(2px);
-  }
+.site-header-glass[data-refractive] {
+  backdrop-filter: url("#nav-glass") saturate(1.2);
 }
 
-.site-header-glass::after {
+.site-header-glass:not([data-refractive])::before,
+.site-header-glass:not([data-refractive])::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  border: 1px solid var(--glass-edge);
-  background:
-    linear-gradient(
-      115deg,
-      color-mix(in srgb, var(--foreground) 8%, transparent),
-      transparent 25%,
-      transparent 68%,
-      color-mix(in srgb, var(--foreground) 4%, transparent)
-    ),
-    linear-gradient(180deg, var(--glass-edge), transparent 36%, transparent);
-  box-shadow:
-    inset 2px 2px 4px var(--glass-edge),
-    inset -2px -2px 5px var(--glass-edge);
+}
+
+.site-header-glass:not([data-refractive])::before {
+  background: linear-gradient(
+    135deg,
+    var(--glass-edge),
+    transparent 42% 64%,
+    color-mix(in srgb, var(--foreground) 5%, transparent)
+  );
+}
+
+.site-header-glass:not([data-refractive])::after {
+  padding: 2px;
+  background: linear-gradient(
+    150deg,
+    var(--glass-highlight),
+    transparent 45% 60%,
+    var(--glass-edge)
+  );
+  mask:
+    linear-gradient(white 0 0) content-box exclude,
+    linear-gradient(white 0 0);
 }
 
 .site-header[data-docked="true"] .site-header-glass {
@@ -520,9 +535,14 @@ a:focus-visible {
 }
 @media (prefers-reduced-transparency: reduce) {
   .site-header-glass,
-  .site-header[data-refractive="true"] .site-header-glass {
+  .site-header-glass[data-refractive] {
     background: var(--secondary);
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+  .site-header-glass::before,
+  .site-header-glass::after {
+    display: none;
   }
 }
 

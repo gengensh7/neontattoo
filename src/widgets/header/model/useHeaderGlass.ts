@@ -1,32 +1,30 @@
-import { type RefObject, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import { createGlassMap } from "../lib/createGlassMap";
 
-export function useHeaderGlass(headerRef: RefObject<HTMLElement | null>) {
-  const barRef = useRef<HTMLDivElement>(null);
+export function useHeaderGlass() {
+  const surfaceRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<SVGFEImageElement>(null);
 
   useEffect(() => {
-    const header = headerRef.current;
-    const bar = barRef.current;
+    const surface = surfaceRef.current;
     const map = mapRef.current;
+    // WebKit and Firefox can accept url() in CSS without rendering a displaced backdrop.
     if (
-      !header ||
-      !bar ||
+      !surface ||
       !map ||
       typeof ResizeObserver === "undefined" ||
+      !/(?:Chrome|Chromium)\//.test(navigator.userAgent) ||
       !window.CSS?.supports("backdrop-filter", 'url("#nav-glass")')
     )
       return;
 
     let timer: ReturnType<typeof setTimeout>;
     const update = () => {
-      const { width, height } = bar.getBoundingClientRect();
-      const href = createGlassMap(Math.round(width), Math.round(height));
-      if (href) {
-        map.setAttribute("href", href);
-        header.dataset.refractive = "true";
-      }
+      const { clientWidth: width, clientHeight: height } = surface;
+      if (!width || !height) return;
+      map.setAttribute("href", createGlassMap(width, height));
+      surface.dataset.refractive = "true";
     };
     const observer = new ResizeObserver(() => {
       clearTimeout(timer);
@@ -34,14 +32,14 @@ export function useHeaderGlass(headerRef: RefObject<HTMLElement | null>) {
     });
 
     update();
-    observer.observe(bar);
+    observer.observe(surface);
     return () => {
       observer.disconnect();
       clearTimeout(timer);
       map.removeAttribute("href");
-      delete header.dataset.refractive;
+      delete surface.dataset.refractive;
     };
-  }, [headerRef]);
+  }, []);
 
-  return { barRef, mapRef };
+  return { surfaceRef, mapRef };
 }

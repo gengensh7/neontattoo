@@ -5,7 +5,6 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
-  SheetDescription,
   SheetFooter,
   SheetHeader,
   SheetTitle,
@@ -20,9 +19,9 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
     <Sheet defaultOpen>
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent
-        className="[&>button]:top-1 [&>button]:right-1 [&>button]:grid [&>button]:size-11 [&>button]:place-items-center"
+        aria-describedby={undefined}
+        className="gap-2 [&>button]:top-1 [&>button]:right-1 [&>button]:grid [&>button]:size-11 [&>button]:place-items-center"
         ref={panel => {
-          // The generated Sheet supplies its own icon-only close button.
           panel?.querySelector(":scope > button")?.setAttribute("aria-label", "Закрыть меню");
         }}
         onCloseAutoFocus={event => {
@@ -35,87 +34,62 @@ export default function MobileMenu({ children }: { children: React.ReactElement 
           }
         }}
       >
-        <SheetHeader>
-          <SheetTitle>Neon Tattoo</SheetTitle>
-          <SheetDescription>
-            Профессиональная тату-студия в Кишинёве.
-            <span className="text-primary mt-2 block text-sm font-bold">
-              Работаем исключительно по предварительной записи
-            </span>
-          </SheetDescription>
+        <SheetHeader className="pt-3 pr-14 pb-0">
+          <SheetTitle className="tracking-display text-shadow-display [font-family:var(--font-sedwick)] text-3xl/none font-normal">
+            NeonTattoo
+          </SheetTitle>
         </SheetHeader>
 
-        <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain">
-          <nav aria-label="Разделы сайта" className="flex flex-col gap-2 px-4">
-            {siteSections.map(({ id, text }) => (
-              <SheetClose key={id} asChild>
-                <a
-                  href={`#${id}`}
-                  onClick={event => {
-                    sectionLink.current = event.currentTarget;
-                  }}
-                  className="hover:text-primary-hover hover:bg-accent active:bg-secondary inline-flex min-h-11 items-center rounded-lg px-3 transition-colors motion-reduce:transition-none"
-                >
-                  {text}
-                </a>
-              </SheetClose>
-            ))}
-          </nav>
+        <nav
+          aria-label="Разделы сайта"
+          className="flex min-h-0 flex-1 flex-col justify-center-safe gap-6 overflow-y-auto overscroll-contain px-4 py-1"
+        >
+          {siteSections.map(({ id, text }) => (
+            <SheetClose key={id} asChild>
+              <a
+                href={`#${id}`}
+                onClick={event => {
+                  sectionLink.current = event.currentTarget;
+                }}
+                className="link-hover:text-primary-hover active:text-primary-active inline-flex min-h-11 items-center transition-[color] motion-reduce:transition-none"
+              >
+                {text}
+              </a>
+            </SheetClose>
+          ))}
+        </nav>
 
-          <div className="flex flex-col gap-2 pl-4">
+        <SheetFooter className="max-h-1/2 shrink-0 gap-4 overflow-y-auto overscroll-contain pt-1">
+          <div>
             <p className="text-sm font-bold uppercase">Связаться с нами</p>
-            <p className="text-sm leading-relaxed">
+            <p className="flex flex-col items-start text-sm leading-relaxed">
               <SheetClose asChild>
                 <CustomLink
                   href={STUDIO_PHONE_HREF}
-                  className="bg-secondary inline-flex min-h-11 items-center px-2"
+                  className="link-hover:bg-transparent inline-flex min-h-11 items-center transition-[color]"
                   text="+373 79 146 506"
                   variant="text"
                 />
               </SheetClose>
-              <br />
               <span className="text-xs">(Telegram / WhatsApp / Viber)</span>
             </p>
           </div>
 
-          <div className="px-4">
+          <div>
             <p className="text-sm font-bold uppercase">Социальные сети</p>
-            <p className="mt-2 text-sm">
+            <p className="text-sm">
               Instagram:{" "}
               <SheetClose asChild>
                 <CustomLink
                   href={STUDIO_INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-secondary inline-flex min-h-11 items-center px-2"
+                  className="link-hover:bg-transparent inline-flex min-h-11 items-center transition-[color]"
                   text="@TrinkoTattoo"
                   variant="text"
                 />
               </SheetClose>
             </p>
-          </div>
-        </div>
-
-        <SheetFooter>
-          <div>
-            <p className="text-sm font-bold uppercase">Часы работы</p>
-            <p className="text-primary mt-2 block text-sm font-bold">
-              Работаем исключительно по предварительной записи
-            </p>
-            <ul className="mt-2 space-y-1 text-sm">
-              <li className="flex flex-wrap items-center gap-2">
-                <p>Понедельник – Пятница:</p>
-                <div>
-                  <time>10:00</time> – <time>20:00</time>
-                </div>
-              </li>
-              <li className="flex flex-wrap items-center gap-2">
-                <p>Суббота – Воскресенье:</p>
-                <div>
-                  <time>10:00</time> – <time>18:00</time>
-                </div>
-              </li>
-            </ul>
           </div>
         </SheetFooter>
       </SheetContent>

@@ -7,7 +7,7 @@ import { STUDIO_PHONE, STUDIO_PHONE_HREF, STUDIO_TELEGRAM_URL } from "@/lib/conf
 
 export const ServiceCard = ({ price, title, service, photo }: ServicePackage) => (
   <article className="service-card relative origin-top perspective-distant">
-    <div className="service-surface group/card text-card-foreground from-surface-raised via-card to-secondary border-primary/30 focus-within:border-ring shadow-background/80 relative flex flex-col rounded-xl border bg-linear-135 shadow-2xl transform-3d md:flex-row">
+    <div className="service-surface group/card text-card-foreground from-surface-raised via-card to-secondary border-primary/30 has-focus-visible:border-ring shadow-background/80 relative flex flex-col rounded-xl border bg-linear-135 shadow-2xl transform-3d md:flex-row">
       <div
         aria-hidden="true"
         className="service-reflection pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-xl opacity-0"

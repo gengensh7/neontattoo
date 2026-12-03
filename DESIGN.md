@@ -169,14 +169,14 @@ Keep generated shadcn files in `src/components/ui/` unchanged. Shared project co
 - **Hover:** primary fill changes to `--primary-hover`; secondary boundaries/text brighten with restrained surface feedback. Pill Nav retains its circular gold fill and rolling labels. No decorative arrow movement.
 - **Active/pressed:** primary fill changes to `--primary-active`; secondary actions use a darker surface. Booking buttons may move down 1px. This movement is disabled under reduced motion.
 - **Current section:** Pill Nav keeps its filled state with dark text and `aria-current="location"`. Do not communicate current location with an underline.
-- **Keyboard focus:** a 2px `--ring` outline with 4px offset is the default. Gallery and library controls use inset outlines where an outside outline would be clipped. Never remove a focus indicator without providing an equally visible replacement.
+- **Keyboard focus:** a 2px `--ring` outline with 4px offset is the default. Gallery and library controls use inset outlines where an outside outline would be clipped. Section links move focus to their destination. Keyboard navigation shows the outline there, and touch navigation keeps the section clear.
 - Disabled controls suppress interaction and lower opacity. Invalid fields use the destructive boundary token.
 - Color/fill transitions are usually 180–200ms. Prefer explicit transitioned properties. Touch targets are generally at least 44px; reduced motion removes nonessential movement and transitions.
 - Selection, caret, native control color scheme, and scrollbars inherit the theme. Preserve text contrast of 4.5:1, or 3:1 for large text; do not use dark gold as body/link text.
 
 ### Navigation
 
-- **Liquid Glass / Handoff Nav:** the fixed header begins full width, then docks into a capsule after 32px of scroll. Existing bevel displacement, blur, resizing, and neutral highlights remain. Below 1024px it uses the lazy Radix Sheet menu. Reduced transparency uses an opaque dark surface.
+- **Liquid Glass / Handoff Nav:** the fixed header begins full width, then docks into a capsule after 32px of scroll. Chromium refracts the live backdrop through separate RGB channels. Safari and Firefox use frosted blur with a diagonal highlight. Reduced transparency uses an opaque dark surface. Below 1024px the header opens the lazy Radix Sheet menu. [React Bits Glass Surface](https://reactbits.dev/components/glass-surface)
 - **Pill Nav:** GSAP owns a scoped, reversible circular fill and rolling text. Active location and keyboard focus share the filled state. Reduced motion uses an opacity-only treatment. Preserve observer/listener cleanup.
 
 ### Loading, errors and missing pages
@@ -196,7 +196,7 @@ Keep generated shadcn files in `src/components/ui/` unchanged. Shared project co
 
 ### Services
 
-The four cards pair real studio photographs with starting prices, service lists and the existing booking links. One ScrollTrigger pins a viewport tall enough for one complete card and its exposed edges. The active card stays still for reading between transitions. During a transition the next card slides into that viewport while the previous one recedes. Fine pointers add a shallow tilt and a champagne highlight. Keyboard focus brings the relevant card into view. Reduced motion, viewports too short for a complete card and JavaScript-free rendering use normal document flow.
+The four cards pair real studio photographs with starting prices, service lists and the existing booking links. One ScrollTrigger pins a viewport tall enough for one complete card and its exposed edges. The active card stays still for reading between transitions. During a transition the next card slides into that viewport while the previous one recedes. All four service names appear below the progress line, in a column on phones and a row from the medium breakpoint. Fine pointers add a shallow tilt and a champagne highlight. Keyboard focus brings the relevant card into view. Reduced motion, viewports too short for a complete card and JavaScript-free rendering use normal document flow.
 
 ### Gallery, map, and fields
 
